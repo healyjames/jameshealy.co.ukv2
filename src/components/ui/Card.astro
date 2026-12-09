@@ -27,7 +27,14 @@ const { title, titleAs: Title, color = 'base', image, class: className, ...rest 
 <article {...rest} class:list={['card card-border', image && 'lg:card-side', COLOR_CLASSES[color], className]}>
   {image && (
     <figure class="lg:w-1/2">
-      <Image src={image.src} alt={image.alt} class="h-full w-full object-cover" />
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={960}
+        widths={[480, 960]}
+        sizes="(min-width: 64rem) 30rem, 100vw"
+        class="h-full w-full object-cover"
+      />
     </figure>
   )}
   <div class:list={['card-body', image && 'lg:w-1/2']}>

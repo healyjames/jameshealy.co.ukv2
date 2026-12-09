@@ -1,5 +1,5 @@
 ---
-// daisyUI avatar: a round, optimised image.
+// daisyUI avatar: a round image, served at its displayed size (12rem) and at 2x.
 import type { HTMLAttributes } from 'astro/types';
 import { Image } from 'astro:assets';
 
@@ -13,6 +13,6 @@ const { src, alt, class: className, ...rest } = Astro.props;
 
 <div {...rest} class:list={['avatar', className]}>
   <div class="w-48 rounded-full">
-    <Image src={src} alt={alt} />
+    <Image src={src} alt={alt} width={384} widths={[192, 384]} sizes="12rem" />
   </div>
 </div>
