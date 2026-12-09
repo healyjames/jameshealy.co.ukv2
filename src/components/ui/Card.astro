@@ -2,7 +2,7 @@
 // daisyUI card: a rounded panel. A page section that is a card renders as the card itself (as="section").
 import type { HTMLAttributes } from 'astro/types';
 
-type Color = 'base' | 'accent' | 'muted';
+type Color = 'base' | 'secondary' | 'muted';
 type Size = 'md' | 'lg';
 
 interface Props extends HTMLAttributes<'section'> {
@@ -13,7 +13,7 @@ interface Props extends HTMLAttributes<'section'> {
 
 const COLOR_CLASSES: Record<Color, string> = {
   base: 'card-border border-line bg-white',
-  accent: 'bg-secondary text-neutral',
+  secondary: 'bg-secondary text-neutral',
   muted: 'bg-base-200',
 };
 
