@@ -1,0 +1,35 @@
+---
+// One entry of a Timeline: when and where on the left, the title and body (default slot) on the right.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'li'> {
+  title: string;
+  titleAs: 'h3' | 'h4';
+  time: string;
+  organisation: string;
+  location: string;
+}
+
+const { title, titleAs: Title, time, organisation, location, ...rest } = Astro.props;
+---
+
+<li {...rest}>
+  <hr class="bg-primary" />
+  <div class="timeline-middle">
+    <span class="bg-primary block size-3 rounded-full"></span>
+  </div>
+  <div class="timeline-end mb-10 w-full gap-6 lg:grid lg:grid-cols-[1fr_2fr]">
+    <div class="mb-4">
+      <time class="font-bold uppercase">{time}</time>
+      <p>{organisation}</p>
+      <p class="text-sm">{location}</p>
+    </div>
+    <div>
+      <Title class="mb-4 text-xl font-bold tracking-widest uppercase">{title}</Title>
+      <div class="prose max-w-none">
+        <slot />
+      </div>
+    </div>
+  </div>
+  <hr class="bg-primary" />
+</li>

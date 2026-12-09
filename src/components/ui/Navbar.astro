@@ -1,0 +1,17 @@
+---
+// daisyUI navbar. Slots: start, end.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'nav'>;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<nav {...rest} class:list={['navbar', className]}>
+  <div class="navbar-start">
+    <slot name="start" />
+  </div>
+  <div class="navbar-end">
+    <slot name="end" />
+  </div>
+</nav>
