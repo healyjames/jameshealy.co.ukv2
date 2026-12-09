@@ -4,7 +4,14 @@ import Hero from '../components/Hero.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
+import ProjectTile from '../components/ProjectTile.astro';
 import SkillCard from '../components/SkillCard.astro';
+
+import MaximumBookingsImage from '../components/images/maximum-bookings.png';
+import OutlinerImage from '../components/images/outliner.jpg';
+import QuickcarsearchImage from '../components/images/quickcarsearch.jpg';
+import RedcowV2Image from '../components/images/redcowv2.png';
+import ThgStatusImage from '../components/images/thg-status.jpg';
 
 const skills = [
   'Next.js',
@@ -68,6 +75,7 @@ const jobs = [
 const projects = [
   {
     title: 'Maximum Bookings',
+    image: MaximumBookingsImage,
     desc: 'Multi-tenant restaurant reservations on Cloudflare Workers, built with a squad of AI agents.',
     alt: 'Booking calendar from Maximum Bookings',
     href: 'https://maximumbookings.co.uk',
@@ -76,6 +84,7 @@ const projects = [
   },
   {
     title: 'RedcowV2',
+    image: RedcowV2Image,
     desc: 'Fast, SEO-first white-label sites for local pubs.',
     alt: 'Red Cow Nantwich homepage',
     href: 'http://redcownantwich.co.uk/',
@@ -83,6 +92,7 @@ const projects = [
   },
   {
     title: 'Quickcarsearch.io',
+    image: QuickcarsearchImage,
     desc: 'Find the cheapest car for your budget. 100 on every Lighthouse metric.',
     alt: 'Laptop showing quickcarsearch.io',
     href: 'https://github.com/healyjames/quickcarsearch-next',
@@ -90,6 +100,7 @@ const projects = [
   },
   {
     title: 'THG Status',
+    image: ThgStatusImage,
     desc: 'Health checks for internal services, polled every 3 minutes.',
     alt: 'Dashboard tracking application health',
     href: '#projects',
@@ -97,11 +108,31 @@ const projects = [
   },
   {
     title: 'Outliner',
+    image: OutlinerImage,
     desc: 'Chrome extension that labels every widget on a THG site.',
     alt: 'Outliner on the Chrome Web Store',
     href: 'https://chromewebstore.google.com/detail/outliner/nkihollbkhfekaoobfmoigabmbjppfko',
     skills: ['HTML/CSS'],
   },
+];
+
+const footerColumns = [
+  {
+    title: 'Navigate',
+    links: [
+      { href: '#skills', label: 'Skills' },
+      { href: '#experience', label: 'Experience' },
+      { href: '#projects', label: 'Projects' },
+    ],
+  },
+  {
+    title: 'Elsewhere',
+    links: [
+      { href: 'https://www.linkedin.com/in/healyjames97/', label: 'LinkedIn' },
+      { href: 'https://github.com/healyjames', label: 'GitHub' },
+    ],
+  },
+  { title: 'Contact', links: [{ href: 'mailto:[YOUR EMAIL]', label: '[YOUR EMAIL]' }] },
 ];
 
 // The skill filter runs on CSS alone: each skill is a radio, and the rules below (one selector per
@@ -193,7 +224,7 @@ const filterCss = [
         class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start gap-20 narrow:grid-cols-1 narrow:gap-14"
       >
         <div>
-          <span class="text-subtle text-sm font-semibold tracking-[0.02em]">(Experience)</span>
+          <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Experience)</span>
           <h2 id="experience-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
             What I&#39;ve shipped, <span class="text-accent">and where</span>.
           </h2>
@@ -206,7 +237,7 @@ const filterCss = [
                 >
                   <h3 class="text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{job.org}</h3>
                   <p class="text-ink mt-2.5 text-[17px] leading-[1.6]">{job.copy}</p>
-                  <p class="text-subtle mt-3 text-sm font-medium">{job.meta}</p>
+                  <p class="text-subtle mt-3 text-[14px] font-medium">{job.meta}</p>
                 </article>
               ))
             }
@@ -214,7 +245,7 @@ const filterCss = [
         </div>
 
         <div id="skills">
-          <span class="text-subtle text-sm font-semibold tracking-[0.02em]">(Skills)</span>
+          <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Skills)</span>
           <h3 id="skills-title" class="mt-3 text-[28px] leading-[1.2] font-bold tracking-[-0.02em]">Pick a skill to see where I&#39;ve used it.</h3>
           <form autocomplete="off">
             <div class="mt-3 flex min-h-11 flex-wrap items-center gap-3">
@@ -237,6 +268,67 @@ const filterCss = [
           <p class="text-subtle mt-5 text-sm leading-[1.6]">Also: Azure, Playwright, Swagger / OpenAPI, Sass, Jira, Confluence, Photoshop, Illustrator.</p>
         </div>
       </section>
+
+      <Card id="contact" aria-labelledby="contact-title" color="accent" size="lg" class="overflow-hidden">
+        <div class="grid grid-cols-2 items-center gap-12 narrow:grid-cols-1">
+          <div>
+            <h2 id="contact-title" class="text-[52px] leading-[1.05] font-bold tracking-[-1.5px] text-white">Got a contract that needs shipping?</h2>
+            <p class="mt-5 max-w-[480px] text-[19px] leading-[1.6] text-white">Tell me what you&#39;re building. I&#39;ll reply within a working day.</p>
+          </div>
+          <div class="relative z-1 flex flex-wrap justify-end gap-3">
+            <Button href="mailto:[YOUR EMAIL]" variant="neutral" size="lg">Email me</Button>
+            <Button href="https://www.linkedin.com/in/healyjames97/" variant="light" size="lg">LinkedIn <span aria-hidden="true">&#8599;</span></Button>
+          </div>
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 220 120" class="absolute right-12 bottom-3 h-[120px] w-[220px]">
+          <path
+            d="M6 100 C 40 110, 60 60, 90 70 S 130 110, 150 60 S 180 20, 208 18 M190 10 L210 18 L196 34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.5"></path>
+        </svg>
+      </Card>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Projects)</span>
+        <h2 id="projects-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
+          Things I&#39;ve built <span class="text-accent">on my own time</span>.
+        </h2>
+        <div class="mt-9 grid grid-cols-3 gap-5 narrow:grid-cols-1">
+          {projects.map((project) => <ProjectTile {...project} dataSkills={dataSkills(project.skills)} />)}
+        </div>
+      </section>
     </main>
+
+    <footer class="mt-28 px-3 pb-3 narrow:mt-15">
+      <Card as="div" color="muted" size="lg">
+        <div class="flex flex-wrap items-stretch justify-between gap-14">
+          <div class="flex max-w-[360px] flex-col justify-between gap-10">
+            <p class="text-muted text-[15px] leading-[1.6]">Senior full stack software engineer, available for contract work across the UK.</p>
+            <img src="/logo/branded.svg" alt="James Healy" width="251" height="120" class="block h-[120px] w-auto self-start narrow:h-[72px]" />
+          </div>
+          <div class="flex flex-col justify-between gap-14">
+            <div class="flex flex-wrap gap-16">
+              {
+                footerColumns.map((column) => (
+                  <div>
+                    <h2 class="text-accent mb-3.5 text-[14px] font-semibold">{column.title}</h2>
+                    <div class="flex flex-col gap-2.5 text-[15px]">
+                      {column.links.map((link) => (
+                        <a href={link.href}>{link.label}</a>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <span class="text-muted self-end text-[14px]">All content © copyright 2026 James Edward Healy Limited · 17406981</span>
+          </div>
+        </div>
+      </Card>
+    </footer>
   </div>
 </Layout>

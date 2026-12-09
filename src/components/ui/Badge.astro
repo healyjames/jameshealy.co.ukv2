@@ -1,5 +1,5 @@
 ---
-// daisyUI badge.
+// daisyUI badge, outlined in the tag colour: the skill tags on the navy project panels.
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = HTMLAttributes<'span'>;
@@ -7,6 +7,9 @@ type Props = HTMLAttributes<'span'>;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<span {...rest} class:list={['badge badge-outline badge-lg', className]}>
+<span
+  {...rest}
+  class:list={['badge badge-outline border-tag/40 text-tag h-auto rounded-full px-[9px] py-[3px] text-[13px] font-medium', className]}
+>
   <slot />
 </span>

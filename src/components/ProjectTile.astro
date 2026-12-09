@@ -1,0 +1,48 @@
+---
+// A project in the projects grid: the screenshot fills the tile, under a navy panel with the title,
+// an arrow, the description and the skill tags. A big tile spans two columns above 900px.
+// data-skills lets the skill filter highlight it.
+import { Image } from 'astro:assets';
+import Badge from './ui/Badge.astro';
+
+interface Props {
+  title: string;
+  desc: string;
+  image: ImageMetadata;
+  alt: string;
+  href: string;
+  skills: string[];
+  dataSkills: string;
+  big?: boolean;
+}
+
+const { title, desc, image, alt, href, skills, dataSkills, big = false } = Astro.props;
+
+// Square screenshots cover the tile, so the rendered width is the larger of its width and height.
+const sizes = big
+  ? '(max-width: 900px) max(calc(100vw - 24px), 520px), max(calc((min(100vw, 1440px) - 64px) * 2 / 3 + 20px), 520px)'
+  : '(max-width: 900px) max(calc(100vw - 24px), 440px), max(calc((min(100vw, 1440px) - 64px) / 3), 440px)';
+---
+
+<a
+  href={href}
+  data-skills={dataSkills}
+  class:list={[
+    'bg-line relative block overflow-hidden rounded-3xl transition-opacity duration-200 filtering:opacity-30',
+    big ? 'col-span-2 h-[520px] narrow:col-auto' : 'h-[440px]',
+  ]}
+>
+  <Image src={image} alt={alt} widths={[440, 660, 940, 1320, 1880]} sizes={sizes} class="absolute inset-0 size-full object-cover" />
+  <div class="bg-primary/92 absolute right-4 bottom-4 left-4 rounded-[18px] px-[22px] py-5 text-white">
+    <div class="flex items-center justify-between gap-3">
+      <h3 class="text-[24px] font-bold tracking-[-0.5px]">{title}</h3>
+      <span aria-hidden="true" class="bg-secondary text-neutral inline-flex size-9 flex-none items-center justify-center rounded-full text-[18px]">
+        &#8599;
+      </span>
+    </div>
+    <p class="text-on-navy mt-2 mb-3 text-[15px] leading-[1.5]">{desc}</p>
+    <div class="flex flex-wrap gap-1.5">
+      {skills.map((skill) => <Badge>{skill}</Badge>)}
+    </div>
+  </div>
+</a>
