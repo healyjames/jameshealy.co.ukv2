@@ -18,22 +18,31 @@ const links = [
       <img src="/favicon.svg" alt="" width="44" height="44" class="size-11" />
     </a>
     <div class="ml-auto flex gap-7 text-[15px] font-medium narrow:hidden">
-      {
-        links.map((link) => (
-          <a href={link.href} class="hover:text-accent inline-flex min-h-11 items-center">
-            {link.label}
-          </a>
-        ))
-      }
+      {links.map((link) => (
+        <a href={link.href} class="hover:text-accent inline-flex min-h-11 items-center">
+          {link.label}
+        </a>
+      ))}
     </div>
-    <Button href="#contact" class="narrow:hidden">Get in touch <span aria-hidden="true">&#8599;</span></Button>
+    <Button href="#contact" class="narrow:hidden">
+      Get in touch <span aria-hidden="true">&#8599;</span>
+    </Button>
     <a
       href="#mobile-menu"
       aria-controls="mobile-menu"
       aria-label="Open menu"
       class="ml-auto hidden size-12 items-center justify-center rounded-full narrow:inline-flex"
     >
-      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <svg
+        aria-hidden="true"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      >
         <path d="M4 7h16M4 12h16M4 17h16"></path>
       </svg>
     </a>
@@ -42,13 +51,13 @@ const links = [
 
 <Drawer id="mobile-menu" label="Menu">
   <nav aria-label="Mobile" class="flex flex-col">
-    {
-      links.map((link) => (
-        <a href={link.href} class="border-line flex min-h-15 items-center border-b text-[26px] font-bold tracking-[-0.02em]">
-          {link.label}
-        </a>
-      ))
-    }
+    {links.map((link) => (
+      <a href={link.href} class="border-line flex min-h-15 items-center border-b text-[26px] font-bold tracking-[-0.02em]">
+        {link.label}
+      </a>
+    ))}
   </nav>
-  <Button href="#contact" size="block" class="mt-auto">Get in touch <span aria-hidden="true">&#8599;</span></Button>
+  <Button href="#contact" size="block" class="mt-auto">
+    Get in touch <span aria-hidden="true">&#8599;</span>
+  </Button>
 </Drawer>

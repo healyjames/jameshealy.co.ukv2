@@ -18,26 +18,32 @@ const inputId = `skill-${id}`;
     for={inputId}
     class="bg-base-200 peer-checked:bg-secondary peer-checked:text-neutral peer-focus-visible:outline-base-content block min-h-16 cursor-pointer rounded-2xl px-4 py-3.5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
   >
-    <span class="block text-[15px] leading-[1.3] font-semibold">{label}<span class="sr-only">, proficiency {level} out of 3</span></span>
+    <span class="block text-[15px] leading-[1.3] font-semibold">
+      {label}
+      <span class="sr-only">, proficiency {level} out of 3</span>
+    </span>
     <span aria-hidden="true" class="mt-1.5 flex gap-0.5">
-      {
-        [1, 2, 3].map((tick) => (
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class:list={[tick > level && 'text-tick-off group-has-checked:text-neutral/30']}
-          >
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
-        ))
-      }
+      {[1, 2, 3].map((tick) => (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class:list={[tick > level && 'text-tick-off group-has-checked:text-neutral/30']}
+        >
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      ))}
     </span>
   </label>
-  <button type="reset" tabindex="-1" aria-hidden="true" class="absolute inset-0 hidden cursor-pointer rounded-2xl peer-checked:block"></button>
+  <button
+    type="reset"
+    tabindex="-1"
+    aria-hidden="true"
+    class="absolute inset-0 hidden cursor-pointer rounded-2xl peer-checked:block"
+  ></button>
 </div>
