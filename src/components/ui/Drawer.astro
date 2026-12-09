@@ -1,0 +1,41 @@
+---
+// daisyUI drawer, sliding in from the right at 900px and below. It is open while its id is the URL
+// fragment (:target), so a link to #<id> opens it and the overlay, the close button or any other
+// in-page link closes it, with no JavaScript. (A checkbox toggle cannot be closed by a link.)
+// The close button and overlay go to #menu-closed, which matches no element, so the page does not scroll.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  id: string;
+  label: string;
+}
+
+const { id, label, class: className, ...rest } = Astro.props;
+---
+
+<div
+  {...rest}
+  id={id}
+  class:list={[
+    'drawer-side group/drawer z-50 hidden justify-items-end narrow:grid',
+    'target:pointer-events-auto target:visible target:opacity-100',
+    className,
+  ]}
+>
+  <a href="#menu-closed" tabindex="-1" aria-label="Close menu" class="drawer-overlay bg-neutral/55"></a>
+  <aside
+    aria-label={label}
+    class="relative flex h-full w-3/4 translate-x-full flex-col overflow-y-auto bg-white px-6 pt-5 pb-7 group-target/drawer:translate-x-0"
+  >
+    <a
+      href="#menu-closed"
+      aria-label="Close menu"
+      class="bg-base-200 absolute top-[26px] right-6 z-1 inline-flex size-12 items-center justify-center rounded-full"
+    >
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </a>
+    <slot />
+  </aside>
+</div>
