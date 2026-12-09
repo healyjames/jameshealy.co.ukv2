@@ -38,6 +38,8 @@ Prettier.
   format (`feat: …`, `fix: …`, `chore: …`). Never amend or force-push.
 - **No apostrophes anywhere in a commit message** (title or body): write "do not", "the site logo".
   The commit guard refuses them.
+- **Never add Claude as a co-author.** No `Co-Authored-By: Claude …` line (or any other AI
+  co-author trailer) in a commit message, whatever the tool's default attribution says.
 - **Commit only on a branch the workflow owns**: one `/begin` or `/branch` created, or one matching
   `<type>/<summary>` (type: feat, fix, chore, refactor, docs, spike). Never on `main` or a branch
   the developer named outside the pattern: stop and suggest a correctly named branch instead.
