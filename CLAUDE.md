@@ -1,17 +1,34 @@
 # jameshealy.co.uk
 
-James Healy's personal site: a single page (`src/pages/index.astro`) built with Astro 4, React islands
-(`src/components/**/*.tsx`), Tailwind and daisyUI (light and dark theme). It deploys to Netlify on
-every merge to `main`. There are no previews or dev site, and no tests, lint or formatter.
-`npm run build` (`astro check && astro build`) is the only automated check.
+James Healy's personal site: a single static page (`src/pages/index.astro`) built with Astro 7,
+Tailwind 4 and daisyUI 5 (the built-in light and dark themes, following the device). It ships no
+JavaScript and uses no UI framework. The repo holds no hosting config: deployment is none for now,
+moving from Netlify to Cloudflare Pages in a later task. There are no tests and no lint.
+`npm run build` (`astro check && astro build`) is the only automated check; `npm run format` runs
+Prettier.
+
+## Components
+
+- `src/components/ui/` holds owned daisyUI components, shadcn-style: one `.astro` file per daisyUI
+  component, edited here, never imported prebuilt. daisyUI component classes (`btn`, `card`, …)
+  appear only in this folder. Icons are inline SVGs in `ui/icons/`.
+- Props extend `HTMLAttributes<'…'>` from `astro/types`. Rest attributes are spread and the caller's
+  `class` is merged last with `class:list`. Variants are union-typed props mapped through a
+  `Record<Variant, string>` of complete class strings: never build a class name from a string. A
+  component that renders a heading takes the level as a prop (`titleAs`). Theme tokens only, no hex
+  colours. Build only the variants the page uses.
+- Site-specific pieces (`SiteNav`, `Hero`, `Section`) live in `src/components/` and compose `ui/`.
+  Page content stays inline in `src/pages/index.astro`.
 
 ## Gotchas
 
-- `output: "server"` with the Netlify adapter (`astro.config.mjs`). `amplify.yaml` and the
-  `Dockerfile` (which expects the Node adapter's `dist/server/entry.mjs`) predate the move to Netlify
-  and are stale.
-- `@rollup/rollup-linux-x64-gnu` in `optionalDependencies` fixes the Netlify Linux build. Don't
-  remove it, even though it does nothing on Windows.
+- `package-lock.json` is gitignored on purpose (npm/cli#4828: a lockfile written on one OS misses
+  another's native bindings). Revisit it in the Cloudflare task.
+- Node >=22.23.4 (`engines` in `package.json`; Astro 7.4 needs it). TypeScript stays on ^6 because
+  `@astrojs/check` does not support 7.
+- Astro 7 compiles templates with JSX whitespace rules (`compressHTML: 'jsx'`): a line break
+  between text and an inline tag (`<strong>`, `<a>`) drops the space. Keep the word and the tag
+  on one line.
 - `.vscode/` is gitignored.
 
 ## Working agreements
