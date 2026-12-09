@@ -45,9 +45,9 @@ Medium or High here):
 - **High:** changing `astro.config.mjs` (an adapter, `output` mode, an integration); anything touching the
   deploy setup or build command; a major version bump of `astro`, `tailwindcss` or `daisyui`.
 - **Medium:** `src/layouts/Layout.astro` (every page renders through it); `src/styles/global.css` or the
-  daisyUI theme (light/dark); a new dependency; a UI framework or any client-side JavaScript (the page ships none); a change to the
-  `src/components/ui/` conventions; a change to
-  one's hydration; image handling in `src/components/images/` (affects load performance).
+  daisyUI theme (light/dark); a new dependency; a UI framework or any client-side JavaScript (the
+  page ships none); a change to the `src/components/ui/` conventions; image handling in
+  `src/components/images/` (affects load performance).
 
 **Escalation.** Claude may raise a tier and never lowers one; only the developer lowers a tier.
 
