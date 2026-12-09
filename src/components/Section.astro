@@ -1,0 +1,16 @@
+---
+// A page section. The id is its anchor in the nav; the title, when given, is its <h2>.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+  id: string;
+  title?: string;
+}
+
+const { title, class: className, ...rest } = Astro.props;
+---
+
+<section {...rest} class:list={['py-12 lg:py-20', className]}>
+  {title && <h2 class="mb-10 text-3xl font-bold lg:text-4xl">{title}</h2>}
+  <slot />
+</section>

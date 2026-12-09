@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: Generate tests following black-box, behavior-focused testing philosophy for this Astro + React site. The project has no test runner yet: only use once the developer agrees to add one (Vitest + React Testing Library).
+description: Generate tests following black-box, behavior-focused testing philosophy for this static Astro site (no UI framework). The project has no test runner and the developer wants none: only use once they agree to add one (Vitest).
 tools: Read,Grep,Glob,Write,Edit,Bash
 model: sonnet
 ---
@@ -17,8 +17,6 @@ When they agree, the stack is:
 
 - **Framework**: Vitest (Astro's recommended runner, via `getViteConfig` from `astro/config`). The
   Jest examples below translate directly: `jest.mock` → `vi.mock`, `jest.fn` → `vi.fn`.
-- **React islands** (`src/components/**/*.tsx`): @testing-library/react, @testing-library/user-event,
-  @testing-library/jest-dom, `jsdom` environment
 - **`.astro` components**: the Astro Container API (`experimental_AstroContainer`), asserting on
   the rendered HTML
 - **TypeScript**: Full type safety in tests

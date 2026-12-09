@@ -10,7 +10,7 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Artifact
 written and checked, and nothing is removed without the developer's yes. `--dry-run` stops after the
 plan.
 
-**When:** after each PR merges (merging to `main` deploys to production on Netlify; this project has no releases) (`## Clean-up` in
+**When:** after each PR merges (this project has no releases) (`## Clean-up` in
 `docs/workflow-config.md`). `/release` suggests it; `/status` says when it's overdue.
 
 ## Phase 0: put everything where it belongs

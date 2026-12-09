@@ -90,10 +90,10 @@ A removed worktree takes its ignored files with it. A worktree that **stays** (K
 a flow stopped part-way, an agent worktree left behind) deletes them when its flow ends:
 
 ```bash
-rm -rf <path>/node_modules <path>/dist <path>/.astro <path>/.netlify
+rm -rf <path>/node_modules <path>/dist <path>/.astro
 ```
 
-`dist/`, `.astro/` and `.netlify/` are this project's build output. **Per-checkout indexes**
+`dist/` and `.astro/` are this project's build output. **Per-checkout indexes**
 (none here) are never built in a worktree:
 point the tool at the main checkout's index or skip it there, and delete any that exist when the
 worktree closes.

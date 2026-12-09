@@ -2,15 +2,15 @@
 
 ## Project
 - **Language:** TypeScript (+ `.astro` components)
-- **Framework:** Astro 4 (`output: "server"`, Netlify adapter) with React 18 islands, Tailwind CSS 3 + daisyUI 4
+- **Framework:** Astro 7 (static output, no adapter, no UI framework), Tailwind CSS 4 + daisyUI 5
 - **Monorepo:** No
 - **Package manager:** npm
 
 ## Commands
 - **Test:** none (no test runner; proofs are behavioural, see `writing-plans` → Proof)
 - **Lint:** none
-- **Format:** none
-- **Format check:** none
+- **Format:** npm run format (`prettier --write .`)
+- **Format check:** npx prettier --check .
 - **Build:** npm run build (`astro check && astro build`: typecheck + build)
 - **Run:** npm run dev (http://localhost:4321)
 
@@ -30,10 +30,10 @@
 - **Default checks:** code-review, performance, security, seo, docs, acceptance
 
 ## Environments
-- **PR environment:** none (no Netlify deploy previews)
+- **PR environment:** none
 - **Dev:** none (local only: `npm run dev`)
-- **Production:** jameshealy.co.uk, deployed by Netlify on merge to `main`
-- **Deployed version:** the Netlify dashboard's latest production deploy (commit SHA)
+- **Production:** jameshealy.co.uk. No hosting config in the repo: moving from Netlify to Cloudflare Pages in a later task
+- **Deployed version:** n/a until the Cloudflare Pages task lands
 
 ## Clean-up
 - **Releases:** no
@@ -41,7 +41,7 @@
 - **Release check:** n/a
 - **Worktree folder:** .claude/worktrees
 - **Kept checkouts:** none
-- **Build output:** dist/, .astro/, .netlify/
+- **Build output:** dist/, .astro/
 - **Per-checkout indexes:** none
 - **Never touch:** user/, ledger/
 

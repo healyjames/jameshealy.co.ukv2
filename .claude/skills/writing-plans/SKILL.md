@@ -42,11 +42,12 @@ Easy / Medium / Hard.
 **Tier signals in this project** (`/install` and `/recalibrate` fill these: what makes something
 Medium or High here):
 
-- **High:** changing the Astro adapter, `output` mode or `astro.config.mjs`; anything touching the Netlify
-  deploy (adapter, `.netlify/`, build command); a major version bump of `astro`, `react` or `tailwindcss`.
-- **Medium:** `src/layouts/Layout.astro` (every page renders through it); `tailwind.config.mjs` or the
-  daisyUI theme (light/dark); a new dependency; a new React island (`client:*` directive) or a change to
-  one's hydration; image handling in `src/components/images/` (affects load performance).
+- **High:** changing `astro.config.mjs` (an adapter, `output` mode, an integration); anything touching the
+  deploy setup or build command; a major version bump of `astro`, `tailwindcss` or `daisyui`.
+- **Medium:** `src/layouts/Layout.astro` (every page renders through it); `src/styles/global.css` or the
+  daisyUI theme (light/dark); a new dependency; a UI framework or any client-side JavaScript (the
+  page ships none); a change to the `src/components/ui/` conventions; image handling in
+  `src/components/images/` (affects load performance).
 
 **Escalation.** Claude may raise a tier and never lowers one; only the developer lowers a tier.
 
@@ -80,7 +81,7 @@ mid-session rather than in review, or lets Claude check the work does what it sh
   bug before and after; for a removal, the build still passes and the page still renders.
 - **Proof groups:** subtasks proven together share a group (`P1`) listed under `## Proof groups`.
 - **There is no dev or preview environment:** the final end state is checked on production
-  (jameshealy.co.uk) after the merge deploys through Netlify.
+  (jameshealy.co.uk) once hosting is set up (moving from Netlify to Cloudflare Pages in a later task).
   If the developer has no dev credentials, name the variables to add to the project's `.env`;
   never take a credential value in chat.
 - Proof artefacts (scripts, captured logs, screenshots) live in **the proof folder**, named for their
@@ -100,7 +101,7 @@ Every change, by the developer or by escalation, is one row appended to
 
 ```
 date	ticket	subtask	slug	field	from	to	by	reason
-2026-01-15	-	3	feat-contact-form	tier	medium	high	claude	touches the Netlify adapter
+2026-01-15	-	3	feat-contact-form	tier	medium	high	claude	adds an adapter to astro.config.mjs
 ```
 
 `field` is `tier`, `title` or `proof`; `by` is `developer` or `claude`. Change `plan.md` first, then

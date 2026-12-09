@@ -2,33 +2,28 @@
   "name": "jameshealy.co.uk",
   "type": "module",
   "version": "2.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "format": "prettier --write .",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/netlify": "^8.1.1",
-    "@astrojs/node": "^11.0.2",
-    "@astrojs/react": "^6.0.1",
-    "@fontsource-variable/outfit": "^5.2.8",
-    "@heroicons/react": "^2.1.5",
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/outfit": "^5.3.1",
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.2",
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "astro": "^7.0.7",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwindcss": "^4.3.2",
-    "typescript": "^5.5.4"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "daisyui": "^5.6.18",
-    "prettier": "^3.8.4",
-    "prettier-plugin-astro": "^0.14.1"
+    "daisyui": "^5.8.3",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }

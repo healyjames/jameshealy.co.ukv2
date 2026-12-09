@@ -1,0 +1,23 @@
+---
+// daisyUI button, rendered as a link: every button on this site navigates.
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'default' | 'primary' | 'ghost';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: Variant;
+}
+
+const VARIANT_CLASSES: Record<Variant, string> = {
+  default: '',
+  primary: 'btn-primary',
+  ghost: 'btn-ghost',
+};
+
+const { variant = 'default', class: className, ...rest } = Astro.props;
+---
+
+<a {...rest} class:list={['btn', VARIANT_CLASSES[variant], className]}>
+  <slot />
+</a>

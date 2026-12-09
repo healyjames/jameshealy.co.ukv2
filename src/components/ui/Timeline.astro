@@ -1,0 +1,20 @@
+---
+// daisyUI vertical timeline. Children are TimelineItem components.
+// Each item draws a line above and below its dot; the first and last hide the loose end.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'ul'>;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<ul
+  {...rest}
+  class:list={[
+    'timeline timeline-vertical timeline-compact timeline-snap-icon',
+    '[&>li:first-child>hr:first-child]:hidden [&>li:last-child>hr:last-child]:hidden',
+    className,
+  ]}
+>
+  <slot />
+</ul>

@@ -1,17 +1,44 @@
 # Personal Website: James Healy
 
-Personal development project experimenting with Astro and Daisy UI
+The source of [jameshealy.co.uk](https://jameshealy.co.uk): one static page built with
+[Astro](https://astro.build/), [Tailwind CSS](https://tailwindcss.com/) and [daisyUI](https://daisyui.com/).
+It ships no JavaScript.
 
 ## Commands
 
-All commands are run from the root of the project, from a terminal:
+Run these from the root of the project. Node 22.23.4 or later is required.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Command           | Action                                              |
+| :---------------- | :-------------------------------------------------- |
+| `npm install`     | Install dependencies                                |
+| `npm run dev`     | Start the dev server at `localhost:4321`            |
+| `npm run build`   | Type-check, then build the static site to `./dist/` |
+| `npm run preview` | Serve the built site locally                        |
+| `npm run format`  | Format the code with Prettier                       |
 
+## Structure
+
+```
+src/
+  pages/index.astro     the page, with its content inline
+  layouts/Layout.astro  the HTML shell and head metadata
+  styles/global.css     Tailwind, daisyUI and the font
+  components/           site pieces: SiteNav, Hero, Section
+  components/ui/        owned daisyUI components and icons
+  components/images/    images, optimised at build time
+```
+
+## Components
+
+`src/components/ui/` holds the site's own copy of each daisyUI component it uses, shadcn-style: one
+`.astro` file per component, edited in place. daisyUI component classes (`btn`, `card`, …) appear
+only there, so the page and the site pieces read as plain components.
+
+To add one, copy the shape of `ui/Button.astro`: extend `HTMLAttributes` for the root element,
+spread the rest attributes, merge the caller's `class` last, and map each variant through a
+`Record<Variant, string>` of complete class strings. Build only the variants the page uses.
+
+## Deployment
+
+None for now: the site is moving from Netlify to Cloudflare Pages in a later task. The build output
+in `dist/` is plain static files.

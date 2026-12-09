@@ -156,8 +156,9 @@ In page mode, update progress: the Test-on-dev tab appears, and the Sign-off tab
 PR opened in the browser: <url, once created>
 Work page: <url>      (page mode)
 
-Next: there are no PR previews or dev site. Test locally before merging, then on production once
-the merge deploys to Netlify (`## Test on dev` in status.md).
+Next: there are no PR previews or dev site. Test locally before merging. Hosting is
+moving from Netlify to Cloudflare Pages: test on production once that is set up (`## Test on dev`
+in status.md).
 ```
 
 In page mode, once the
