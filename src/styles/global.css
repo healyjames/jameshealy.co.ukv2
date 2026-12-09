@@ -1,8 +1,75 @@
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* The one theme: light only, whatever the device prefers. */
+@plugin "daisyui/theme" {
+  name: 'jameshealy';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #eef2f6; /* page background */
+  --color-base-200: #e1e7ee; /* light grey surface */
+  --color-base-300: #d3dbe4; /* divider */
+  --color-base-content: #2d415c; /* navy: main text */
+  --color-primary: #2d415c; /* navy: buttons */
+  --color-primary-content: #ffffff;
+  --color-secondary: #00afab; /* brand teal: fills only */
+  --color-secondary-content: #0f1c2e;
+  --color-accent: #007f7c; /* text-safe teal */
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f1c2e; /* deep navy */
+  --color-neutral-content: #ffffff;
+  --radius-selector: 999px;
+  --radius-field: 999px;
+  --radius-box: 2.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('/fonts/google-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
-  --font-sans:
-    'Outfit Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Google Sans', system-ui, sans-serif;
+
+  --color-line: #e3e9f0; /* card border */
+  --color-ink: #3a4a60; /* body copy */
+  --color-muted: #44546a;
+  --color-subtle: #5b6b80;
+  --color-tick-off: #b4bfcc; /* empty proficiency tick */
+  --color-chip-line: #c9d2dc; /* outline button border */
+  --color-on-navy: #d6dee8; /* text on the navy project panel */
+  --color-tag: #7fdcd8; /* skill tags on the navy project panel */
+
+  --animate-drift: drift 30s ease-in-out infinite alternate;
+  @keyframes drift {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(-2.5%, -1.5%) scale(1.05);
+    }
+  }
+}
+
+/* The design's one breakpoint: 900px and below (Tailwind's max-* variants exclude the edge). */
+@custom-variant narrow (@media (max-width: 900px));
+
+/* On while a skill is picked in the skill filter (index.astro). */
+@custom-variant filtering (main:has([name='skill']:checked) &);
+
+@layer base {
+  body {
+    line-height: normal;
+  }
 }
