@@ -1,0 +1,56 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(.claude/temp/work/**)",
+      "Edit(.claude/temp/complete/**)",
+      "Edit(.claude/temp/ledger/**)",
+      "Bash(bash .claude/scripts/push-branch.sh)",
+      "Bash(bash .claude/scripts/push-branch.sh --dry-run)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Bash(cat *.env*)",
+      "Bash(printenv:*)",
+      "Bash(env)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main)",
+      "Bash(git push *:main *)",
+      "Bash(git -C * push --force*)",
+      "Bash(git -C * push * --force*)",
+      "Bash(git -C * push -f*)",
+      "Bash(git -C * push * -f*)",
+      "Bash(git -C * push * main)",
+      "Bash(git -C * push * main *)",
+      "Bash(git -C * push *:main)",
+      "Bash(git -C * push *:main *)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git -C * push*)",
+      "Edit(**/.claude/hooks/**)",
+      "Edit(**/.claude/scripts/**)",
+      "Edit(**/.claude/settings.json)",
+      "Edit(**/.claude/settings.local.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/commit-guard.sh\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
