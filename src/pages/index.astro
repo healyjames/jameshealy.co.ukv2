@@ -2,13 +2,142 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import SiteNav from '../components/SiteNav.astro';
+import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
+import SkillCard from '../components/SkillCard.astro';
+
+const skills = [
+  'Next.js',
+  'React',
+  'TypeScript',
+  'Node',
+  'Astro',
+  'Storybook',
+  'Tailwind',
+  'HTML/CSS',
+  'GraphQL',
+  'REST APIs',
+  'Java',
+  'Python',
+  'SQL',
+  'Headless CMS',
+  'AWS',
+  'Terraform',
+  'Docker',
+  'Kubernetes',
+  'GitHub Actions',
+  'Claude Code',
+  'Agent workflows',
+];
+
+// Proficiency out of 3; a skill not listed is 3.
+const levels: Record<string, number> = {
+  Java: 1,
+  Python: 1,
+  Astro: 2,
+  Tailwind: 2,
+  GraphQL: 2,
+  'REST APIs': 2,
+  SQL: 2,
+  Terraform: 2,
+  Docker: 2,
+  Kubernetes: 2,
+};
+
+const jobs = [
+  {
+    org: 'Savills',
+    meta: 'Senior full stack engineer · 2026 – now · London',
+    copy: 'Moving the Savills corporate website off a legacy CMS and onto Directus and Next.js on AWS: one platform for around 60 sites in 40 countries. I designed the pipeline migrating ~58,000 records, modelled the content as code, wrote the secrets standard and built the Claude Code workflows the team shares.',
+    skills: ['Next.js', 'React', 'TypeScript', 'Node', 'AWS', 'Terraform', 'Docker', 'Headless CMS', 'SQL', 'Storybook', 'Claude Code', 'Agent workflows'],
+  },
+  {
+    org: 'Persimmon Homes',
+    meta: 'Senior full stack engineer · 2025 – 2026 · Warrington',
+    copy: 'Took production deploys at a FTSE 100 housebuilder from hours to minutes with multi-environment GitHub Actions pipelines. Built a static-first site generation pipeline that made the platform significantly faster, and used specialist AI agents to turn weeks of work into days.',
+    skills: ['Storybook', 'Headless CMS', 'GitHub Actions', 'Claude Code', 'Agent workflows'],
+  },
+  {
+    org: 'THG',
+    meta: 'Full stack engineer · 2021 – 2025 · Manchester',
+    copy: 'Four years across three teams, from cloud infrastructure to e-commerce frontends. Helped rebuild Homebase on a Node.js and TypeScript platform, moved apps off virtual machines onto Kubernetes, and onboarded brands including Heinz, Matalan and White Stuff.',
+    skills: ['Next.js', 'React', 'TypeScript', 'Node', 'GraphQL', 'Java', 'Python', 'Kubernetes', 'GitHub Actions'],
+  },
+];
+
+const projects = [
+  {
+    title: 'Maximum Bookings',
+    desc: 'Multi-tenant restaurant reservations on Cloudflare Workers, built with a squad of AI agents.',
+    alt: 'Booking calendar from Maximum Bookings',
+    href: 'https://maximumbookings.co.uk',
+    skills: ['SQL', 'REST APIs', 'Claude Code', 'Agent workflows'],
+    big: true,
+  },
+  {
+    title: 'RedcowV2',
+    desc: 'Fast, SEO-first white-label sites for local pubs.',
+    alt: 'Red Cow Nantwich homepage',
+    href: 'http://redcownantwich.co.uk/',
+    skills: ['Astro', 'HTML/CSS'],
+  },
+  {
+    title: 'Quickcarsearch.io',
+    desc: 'Find the cheapest car for your budget. 100 on every Lighthouse metric.',
+    alt: 'Laptop showing quickcarsearch.io',
+    href: 'https://github.com/healyjames/quickcarsearch-next',
+    skills: ['Next.js', 'React', 'Docker', 'AWS'],
+  },
+  {
+    title: 'THG Status',
+    desc: 'Health checks for internal services, polled every 3 minutes.',
+    alt: 'Dashboard tracking application health',
+    href: '#projects',
+    skills: ['Next.js', 'Tailwind', 'Node', 'SQL', 'GitHub Actions'],
+  },
+  {
+    title: 'Outliner',
+    desc: 'Chrome extension that labels every widget on a THG site.',
+    alt: 'Outliner on the Chrome Web Store',
+    href: 'https://chromewebstore.google.com/detail/outliner/nkihollbkhfekaoobfmoigabmbjppfko',
+    skills: ['HTML/CSS'],
+  },
+];
+
+// The skill filter runs on CSS alone: each skill is a radio, and the rules below (one selector per
+// skill) highlight the jobs and projects that used the picked one and show its status line.
+const slug = (skill: string) => skill.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const dataSkills = (list: string[]) => list.map(slug).join(' ');
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+const skillCards = skills.map((label) => {
+  const roles = jobs.filter((job) => job.skills.includes(label)).length;
+  const builds = projects.filter((project) => project.skills.includes(label)).length;
+  return {
+    id: slug(label),
+    label,
+    level: levels[label] ?? 3,
+    status: `${label}: ${plural(roles, 'role')} and ${plural(builds, 'project')}, highlighted.`,
+  };
+});
+
+const rule = (target: (id: string) => string, declarations: string) =>
+  `${skillCards.map(({ id }) => `main:has(#skill-${id}:checked) ${target(id)}`).join(',')}{${declarations}}`;
+
+const filterCss = [
+  rule((id) => `[data-skills~="${id}"]`, 'opacity:1'),
+  rule((id) => `article[data-skills~="${id}"]`, 'border-top:3px solid var(--color-secondary)'),
+  rule((id) => `a[data-skills~="${id}"]`, 'box-shadow:0 0 0 3px var(--color-secondary)'),
+  rule((id) => `[data-status="${id}"]`, 'display:inline'),
+].join('\n');
 ---
 
 <Layout
   title="James Healy | Senior Full Stack Software Engineer"
   description="Senior full stack software engineer for UK contract work: large-scale platforms from retail to construction, with a focus on AI workflows and integrations."
 >
+  <style is:inline slot="head" set:html={filterCss} />
+
   <div class="mx-auto max-w-[1440px]">
     <SiteNav />
 
@@ -57,6 +186,57 @@ import Card from '../components/ui/Card.astro';
           </li>
         </ul>
       </Card>
+
+      <section
+        id="experience"
+        aria-labelledby="experience-title"
+        class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start gap-20 narrow:grid-cols-1 narrow:gap-14"
+      >
+        <div>
+          <span class="text-subtle text-sm font-semibold tracking-[0.02em]">(Experience)</span>
+          <h2 id="experience-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
+            What I&#39;ve shipped, <span class="text-accent">and where</span>.
+          </h2>
+          <div class="mt-9 flex flex-col">
+            {
+              jobs.map((job) => (
+                <article
+                  data-skills={dataSkills(job.skills)}
+                  class="border-base-300 border-t py-7 transition-opacity duration-200 first:border-t-3 first:border-transparent filtering:opacity-30"
+                >
+                  <h3 class="text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{job.org}</h3>
+                  <p class="text-ink mt-2.5 text-[17px] leading-[1.6]">{job.copy}</p>
+                  <p class="text-subtle mt-3 text-sm font-medium">{job.meta}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div id="skills">
+          <span class="text-subtle text-sm font-semibold tracking-[0.02em]">(Skills)</span>
+          <h3 id="skills-title" class="mt-3 text-[28px] leading-[1.2] font-bold tracking-[-0.02em]">Pick a skill to see where I&#39;ve used it.</h3>
+          <form autocomplete="off">
+            <div class="mt-3 flex min-h-11 flex-wrap items-center gap-3">
+              <p aria-live="polite" class="text-muted text-[15px] leading-normal">
+                <span class="filtering:hidden">Ticks show how strong I am with each one.</span>
+                {
+                  skillCards.map((skill) => (
+                    <span data-status={skill.id} class="hidden">
+                      {skill.status}
+                    </span>
+                  ))
+                }
+              </p>
+              <Button type="reset" variant="outline" size="sm" class="hidden filtering:inline-flex">Clear</Button>
+            </div>
+            <div role="radiogroup" aria-labelledby="skills-title" class="mt-5 grid grid-cols-3 gap-2 narrow:grid-cols-2">
+              {skillCards.map((skill) => <SkillCard id={skill.id} label={skill.label} level={skill.level} />)}
+            </div>
+          </form>
+          <p class="text-subtle mt-5 text-sm leading-[1.6]">Also: Azure, Playwright, Swagger / OpenAPI, Sass, Jira, Confluence, Photoshop, Illustrator.</p>
+        </div>
+      </section>
     </main>
   </div>
 </Layout>
