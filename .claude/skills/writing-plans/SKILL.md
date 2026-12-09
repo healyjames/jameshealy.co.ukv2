@@ -45,7 +45,7 @@ Medium or High here):
 - **High:** changing `astro.config.mjs` (an adapter, `output` mode, an integration); anything touching the
   deploy setup or build command; a major version bump of `astro`, `tailwindcss` or `daisyui`.
 - **Medium:** `src/layouts/Layout.astro` (every page renders through it); `src/styles/global.css` or the
-  daisyUI theme (light/dark); a new dependency; a UI framework or any client-side JavaScript (the
+  daisyUI theme (one light theme); a new dependency; a UI framework or any client-side JavaScript (the
   page ships none); a change to the `src/components/ui/` conventions; image handling in
   `src/components/images/` (affects load performance).
 
@@ -75,7 +75,7 @@ mid-session rather than in review, or lets Claude check the work does what it sh
 - **Kinds of proof this project can run:** there is no test runner, so proofs are behavioural:
   `npm run build` (`astro check && astro build`, which catches type and template errors: never the
   only proof of an AC); running `npm run dev` (localhost:4321) and taking screenshots through the
-  Chrome extension at mobile and desktop widths, in light and dark theme where it matters; reading
+  Chrome extension at mobile and desktop widths, at 390, 1440 and 1920px; reading
   the rendered HTML (`curl -s http://localhost:4321/`) for content, links, meta and alt text; a
   Lighthouse run (`performance-review` → Baseline); a script written for the proof; reproducing a
   bug before and after; for a removal, the build still passes and the page still renders.

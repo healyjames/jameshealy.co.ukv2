@@ -1,8 +1,9 @@
 # jameshealy.co.uk
 
 James Healy's personal site: a single static page (`src/pages/index.astro`) built with Astro 7,
-Tailwind 4 and daisyUI 5 (the built-in light and dark themes, following the device). It ships no
-JavaScript and uses no UI framework. The repo holds no hosting config: deployment is none for now,
+Tailwind 4 and daisyUI 5 (one custom light theme, `jameshealy`, in `src/styles/global.css`) and
+self-hosted Google Sans (`public/fonts/`, preloaded in `Layout.astro`). It ships no JavaScript and
+uses no UI framework. The repo holds no hosting config: deployment is none for now,
 moving from Netlify to Cloudflare Pages in a later task. There are no tests and no lint.
 `npm run build` (`astro check && astro build`) is the only automated check; `npm run format` runs
 Prettier.
@@ -11,13 +12,15 @@ Prettier.
 
 - `src/components/ui/` holds owned daisyUI components, shadcn-style: one `.astro` file per daisyUI
   component, edited here, never imported prebuilt. daisyUI component classes (`btn`, `card`, …)
-  appear only in this folder. Icons are inline SVGs in `ui/icons/`.
+  appear only in this folder. Icons are inline SVGs where they are used.
 - Props extend `HTMLAttributes<'…'>` from `astro/types`. Rest attributes are spread and the caller's
   `class` is merged last with `class:list`. Variants are union-typed props mapped through a
   `Record<Variant, string>` of complete class strings: never build a class name from a string. A
   component that renders a heading takes the level as a prop (`titleAs`). Theme tokens only, no hex
-  colours. Build only the variants the page uses.
-- Site-specific pieces (`SiteNav`, `Hero`, `Section`) live in `src/components/` and compose `ui/`.
+  colours: the palette is the daisyUI theme plus the extra `@theme` colours in `global.css`
+  (`line`, `ink`, `muted`, `subtle`, …). Build only the variants the page uses.
+- Site-specific pieces (`SiteNav`, `Hero`, `SkillCard`, `ProjectTile`) live in `src/components/` and
+  compose `ui/`.
   Page content stays inline in `src/pages/index.astro`.
 
 ## Gotchas
@@ -30,6 +33,12 @@ Prettier.
   between text and an inline tag (`<strong>`, `<a>`) drops the space. Keep the word and the tag
   on one line.
 - `.vscode/` is gitignored.
+- The design has one breakpoint, `max-width: 900px` inclusive: use the `narrow:` variant from
+  `global.css`, not Tailwind's `md:`/`max-*` (they differ at the edge).
+- No JavaScript, so two pieces run on CSS alone. The menu drawer (`ui/Drawer.astro`) opens on
+  `:target` (`#mobile-menu`), not daisyUI's checkbox: a checkbox cannot be closed by a link. The
+  skill filter is hidden radios plus `:has()` selectors generated in the frontmatter of
+  `index.astro` (the `filtering:` variant is on while a skill is picked). Keep both script-free.
 
 ## Working agreements
 

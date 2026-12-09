@@ -22,9 +22,9 @@ Run these from the root of the project. Node 22.23.4 or later is required.
 src/
   pages/index.astro     the page, with its content inline
   layouts/Layout.astro  the HTML shell and head metadata
-  styles/global.css     Tailwind, daisyUI and the font
-  components/           site pieces: SiteNav, Hero, Section
-  components/ui/        owned daisyUI components and icons
+  styles/global.css     Tailwind, the daisyUI theme, the font and the brand colours
+  components/           site pieces: SiteNav, Hero, SkillCard, ProjectTile
+  components/ui/        owned daisyUI components
   components/images/    images, optimised at build time
 ```
 
