@@ -25,3 +25,12 @@ pnpm-debug.log*
 
 # Other
 .vscode
+
+# Regenerable template cache (re-staged by the installer)
+.claude/.forge/
+# Ephemeral work files
+.claude/temp
+# Worktrees (the worktree skill)
+.claude/worktrees/
+# Personal settings
+.claude/settings.local.json
