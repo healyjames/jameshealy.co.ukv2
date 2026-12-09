@@ -77,7 +77,7 @@ const skills = [
         <div>
           <h2 class="text-center text-3xl font-bold md:text-left lg:text-4xl">James Healy</h2>
           <p class="mt-6 text-xl font-light">
-            ~7 years of experience building high-quality scalable web applications and enabling teams to deliver at pace. Passionate about
+            Over 7 years of experience building high-quality scalable web applications and helping teams to deliver at pace. Passionate about
             leveraging AI and agentic systems to improve both personal productivity and engineering workflows. Driven by the belief that
             faster delivery should never come at the expense of value, maintainability, or long-term quality, with a consistent focus on
             outcomes over output and solving meaningful business problems.
@@ -105,7 +105,52 @@ const skills = [
         <TimelineItem
           title="Senior Full Stack Engineer"
           titleAs="h3"
-          time="2025 - present"
+          time="2026 - present"
+          organisation="Savills"
+          location="London, UK"
+        >
+        <ul>
+          <li>
+            Core engineer on the replatform of the Savills corporate website from a legacy CMS to{' '}
+            <strong>self-hosted Directus and Next.js on AWS</strong>, a platform designed to serve around 60 sites across 40 countries and 300
+            editors.
+          </li>
+          <li>
+            Designed and built the <strong>TypeScript data migration pipeline</strong> (extract, transform, validate with zod, load) that moves
+            content from the legacy SQL Server database into Directus, shipped as a container to ECS Fargate through Bitbucket Pipelines with
+            OIDC.
+          </li>
+          <li>
+            Audited the legacy CMS with <strong>30+ read-only analysis commands</strong>, producing the field maps, content-type surveys and
+            component dictionary that set the migration scope for around 58,000 records.
+          </li>
+          <li>
+            Defined and built the <strong>Directus content model as code</strong>: 17 content collections, 15 page-builder block collections
+            and 29 many-to-many relations, with least-privilege roles and policies, backed by four ADRs and the data model specs I wrote.
+          </li>
+          <li>
+            Wrote the project&apos;s <strong>secrets management standard</strong> and implemented it in Terraform with AWS Secrets Manager and
+            Parameter Store, so each workload reads only its own secrets and developer laptops load theirs through AWS SSO.
+          </li>
+          <li>
+            Built <strong>AI agent workflows (Claude Code)</strong> shared by the team: skills, commands and guard hooks, including a hook that
+            limits agents to committed, read-only queries against the legacy database.
+          </li>
+          <li>
+            Provisioned <strong>AWS infrastructure with Terraform and Terragrunt</strong> (ECR, ECS task definitions, security groups, IAM
+            permission sets and pipeline roles) and defined the platform&apos;s observability and logging standard.
+          </li>
+          <li>
+            Built the first <strong>Next.js article templates</strong> for migrated news, blog and research content, with an allowlist HTML
+            renderer and a Storybook component library for design review.
+          </li>
+        </ul>
+        </TimelineItem>
+
+        <TimelineItem
+          title="Senior Full Stack Engineer"
+          titleAs="h3"
+          time="2025 - 2026"
           organisation="Persimmon Homes PLC (FTSE 100)"
           location="Warrington, UK"
         >
