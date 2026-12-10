@@ -42,3 +42,4 @@ spread the rest attributes, merge the caller's `class` last, and map each varian
 
 A Cloudflare Worker serves `dist/` as static assets (`wrangler.jsonc`). Workers Builds deploys every
 push to `main`: it runs `npm run build`, then `npx wrangler deploy`.
+.
