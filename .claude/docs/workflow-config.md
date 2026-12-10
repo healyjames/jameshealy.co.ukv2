@@ -32,8 +32,8 @@
 ## Environments
 - **PR environment:** none
 - **Dev:** none (local only: `npm run dev`)
-- **Production:** jameshealy.co.uk. No hosting config in the repo: moving from Netlify to Cloudflare Pages in a later task
-- **Deployed version:** n/a until the Cloudflare Pages task lands
+- **Production:** jameshealy.co.uk. A static-assets Cloudflare Worker (`wrangler.jsonc`), deployed by Workers Builds on every push to `main`
+- **Deployed version:** the latest `main` commit (Cloudflare dashboard, Worker deployments)
 
 ## Clean-up
 - **Releases:** no
