@@ -1,23 +1,42 @@
 ---
-// daisyUI button, rendered as a link: every button on this site navigates.
+// daisyUI button: a pill. A link when given an href, otherwise a <button>.
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'default' | 'primary' | 'ghost';
+type Variant = 'primary' | 'neutral' | 'light' | 'outline';
+type Size = 'sm' | 'md' | 'lg' | 'block';
 
-interface Props extends HTMLAttributes<'a'> {
-  href: string;
-  variant?: Variant;
-}
+type Props = Omit<HTMLAttributes<'a'>, 'type'> &
+  Omit<HTMLAttributes<'button'>, 'type'> & {
+    href?: string;
+    type?: 'button' | 'reset' | 'submit';
+    variant?: Variant;
+    size?: Size;
+  };
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  default: '',
   primary: 'btn-primary',
-  ghost: 'btn-ghost',
+  neutral: 'btn-neutral',
+  light: 'border-white bg-white text-neutral',
+  outline: 'border-chip-line bg-transparent',
 };
 
-const { variant = 'default', class: className, ...rest } = Astro.props;
+const SIZE_CLASSES: Record<Size, string> = {
+  sm: 'h-auto min-h-11 px-3.5 py-2 text-[14px] font-normal',
+  md: 'h-auto min-h-11 gap-2 px-5 py-3 text-[15px]',
+  lg: 'h-auto min-h-11 px-[26px] py-4 text-[17px]',
+  block: 'h-auto min-h-14 w-full gap-2 text-[17px]',
+};
+
+const { href, type = 'button', variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
+const classes = ['btn', VARIANT_CLASSES[variant], SIZE_CLASSES[size], className];
 ---
 
-<a {...rest} class:list={['btn', VARIANT_CLASSES[variant], className]}>
-  <slot />
-</a>
+{href ? (
+  <a {...rest} href={href} class:list={classes}>
+    <slot />
+  </a>
+) : (
+  <button {...rest} type={type} class:list={classes}>
+    <slot />
+  </button>
+)}

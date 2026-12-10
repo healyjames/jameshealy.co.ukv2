@@ -14,8 +14,6 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@fontsource-variable/outfit": "^5.3.1",
-    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5",

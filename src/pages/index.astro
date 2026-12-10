@@ -1,405 +1,390 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import Section from '../components/Section.astro';
 import SiteNav from '../components/SiteNav.astro';
-
-import Avatar from '../components/ui/Avatar.astro';
-import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
-import Divider from '../components/ui/Divider.astro';
-import Timeline from '../components/ui/Timeline.astro';
-import TimelineItem from '../components/ui/TimelineItem.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import SkillCard from '../components/SkillCard.astro';
 
-import ArrowPathRoundedSquareIcon from '../components/ui/icons/ArrowPathRoundedSquareIcon.astro';
-import ArrowTrendingUpIcon from '../components/ui/icons/ArrowTrendingUpIcon.astro';
-import CircleStackIcon from '../components/ui/icons/CircleStackIcon.astro';
-import GlobeAltIcon from '../components/ui/icons/GlobeAltIcon.astro';
-import LightBulbIcon from '../components/ui/icons/LightBulbIcon.astro';
-import TrophyIcon from '../components/ui/icons/TrophyIcon.astro';
-
-import JameshealyImage from '../components/images/james-healy-logo-gradient.jpg';
 import MaximumBookingsImage from '../components/images/maximum-bookings.png';
 import OutlinerImage from '../components/images/outliner.jpg';
-import PortraitImage from '../components/images/me.jpg';
 import QuickcarsearchImage from '../components/images/quickcarsearch.jpg';
 import RedcowV2Image from '../components/images/redcowv2.png';
 import ThgStatusImage from '../components/images/thg-status.jpg';
 
 const skills = [
-  'Node',
-  'NextJS',
-  'Astro',
+  'AI workflows',
+  'AI Code',
   'TypeScript',
+  'Next.js',
+  'Astro',
+  'CI/CD',
+  'Headless CMS',
+  'Azure',
+  'AWS',
+  'Cloudflare',
+  'Storybook',
+  'Playwright',
+  'React',
+  'Node',
+  'Tailwind',
+  'HTML/CSS',
+  'GraphQL',
+  'REST APIs',
   'Java',
   'Python',
-  'NX',
-  'Azure',
-  'Kubernetes',
-  'Docker',
-  'Claude Code',
-  'React',
-  'Storybook',
-  'Git',
-  'GitHub CI/CD',
-  'GraphQL',
-  'REST API',
-  'Sass',
-  'Tailwind',
   'SQL',
-  'Headless CMS',
-  'Playwright',
-  'Swagger',
-  'OpenAPI',
-  'Jira/Agile',
-  'Confluence',
-  'HTML/CSS',
-  'Photoshop',
-  'Illustrator',
+  'Terraform',
+  'Docker',
+  'Kubernetes',
 ];
+
+// Proficiency out of 3; a skill not listed is 3.
+const levels: Record<string, number> = {
+  Kubernetes: 1,
+  Terraform: 1,
+  Java: 1,
+  GraphQL: 2,
+  Docker: 2,
+  Playwright: 2,
+};
+
+const jobs = [
+  {
+    org: 'Savills',
+    meta: 'Senior full stack engineer · 2026 – now · London',
+    copy: 'Moving the Savills country websites off a legacy CMS and onto Directus and Next.js on AWS: one platform for around 60 sites in 40 countries. As part of this, designed and built the ETL pipeline migrating ~118,000 records - modelled the content as code, wrote the standard and built the Claude Code workflows the team shares.',
+    skills: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Node',
+      'AWS',
+      'Terraform',
+      'Docker',
+      'Headless CMS',
+      'SQL',
+      'Storybook',
+      'AI Code',
+      'AI workflows',
+    ],
+  },
+  {
+    org: 'Persimmon Homes',
+    meta: 'Senior full stack engineer · 2025 – 2026 · Warrington',
+    copy: 'Took production deploys at a FTSE 100 housebuilder from hours to minutes with multi-environment GitHub Actions pipelines. Built a static-first site generation pipeline that made the platform significantly faster, and used specialist AI agents to turn weeks of work into days.',
+    skills: ['Storybook', 'Headless CMS', 'CI/CD', 'AI Code', 'AI workflows'],
+  },
+  {
+    org: 'THG',
+    meta: 'Full stack engineer · 2021 – 2025 · Manchester',
+    copy: 'Four years across three teams, from cloud infrastructure to e-commerce frontends. Helped rebuild Homebase on a Node.js and TypeScript platform, moved apps off virtual machines onto Kubernetes, and onboarded brands including Heinz, Matalan and White Stuff.',
+    skills: ['Next.js', 'React', 'TypeScript', 'Node', 'GraphQL', 'Java', 'Python', 'Kubernetes', 'CI/CD'],
+  },
+];
+
+const projects = [
+  {
+    title: 'Maximum Bookings',
+    image: MaximumBookingsImage,
+    desc: 'Multi-tenant restaurant reservations on Cloudflare Workers, built with a squad of AI agents.',
+    alt: 'Booking calendar from Maximum Bookings',
+    href: 'https://maximumbookings.co.uk',
+    skills: ['Cloudflare', 'SQL', 'REST APIs', 'AI Code', 'AI workflows'],
+    big: true,
+  },
+  {
+    title: 'RedcowV2',
+    image: RedcowV2Image,
+    desc: 'Fast, SEO-first white-label sites for local pubs.',
+    alt: 'Red Cow Nantwich homepage',
+    href: 'http://redcownantwich.co.uk/',
+    skills: ['Astro', 'HTML/CSS'],
+  },
+  {
+    title: 'Quickcarsearch.io',
+    image: QuickcarsearchImage,
+    desc: 'Find the cheapest car for your budget. 100 on every Lighthouse metric.',
+    alt: 'Laptop showing quickcarsearch.io',
+    href: 'https://github.com/healyjames/quickcarsearch-next',
+    skills: ['Next.js', 'React', 'Docker', 'AWS'],
+  },
+  {
+    title: 'THG Status',
+    image: ThgStatusImage,
+    desc: 'Health checks for internal services, polled every 3 minutes.',
+    alt: 'Dashboard tracking application health',
+    href: '#projects',
+    skills: ['Next.js', 'Tailwind', 'Node', 'SQL', 'CI/CD'],
+  },
+  {
+    title: 'Outliner',
+    image: OutlinerImage,
+    desc: 'Chrome extension that labels every widget on a THG site.',
+    alt: 'Outliner on the Chrome Web Store',
+    href: 'https://chromewebstore.google.com/detail/outliner/nkihollbkhfekaoobfmoigabmbjppfko',
+    skills: ['HTML/CSS'],
+  },
+];
+
+const footerColumns = [
+  {
+    title: 'Navigate',
+    links: [
+      { href: '#skills', label: 'Skills' },
+      { href: '#experience', label: 'Experience' },
+      { href: '#projects', label: 'Projects' },
+    ],
+  },
+  {
+    title: 'Elsewhere',
+    links: [
+      { href: 'https://www.linkedin.com/in/healyjames97/', label: 'LinkedIn' },
+      { href: 'https://github.com/healyjames', label: 'GitHub' },
+    ],
+  },
+  { title: 'Contact', links: [{ href: 'mailto:hello@jameshealy.co.uk', label: 'hello@jameshealy.co.uk' }] },
+];
+
+// The skill filter runs on CSS alone: each skill is a radio, and the rules below (one selector per
+// skill) highlight the jobs and projects that used the picked one and show its status line.
+const slug = (skill: string) =>
+  skill
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const dataSkills = (list: string[]) => list.map(slug).join(' ');
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+const skillCards = skills.map((label) => {
+  const roles = jobs.filter((job) => job.skills.includes(label)).length;
+  const builds = projects.filter((project) => project.skills.includes(label)).length;
+  return {
+    id: slug(label),
+    label,
+    level: levels[label] ?? 3,
+    status: `${label}: ${plural(roles, 'role')} and ${plural(builds, 'project')}, highlighted.`,
+  };
+});
+
+const rule = (target: (id: string) => string, declarations: string) =>
+  `${skillCards.map(({ id }) => `main:has(#skill-${id}:checked) ${target(id)}`).join(',')}{${declarations}}`;
+
+const filterCss = [
+  rule((id) => `[data-skills~="${id}"]`, 'opacity:1'),
+  rule((id) => `article[data-skills~="${id}"]`, 'border-top:3px solid var(--color-secondary)'),
+  rule((id) => `a[data-skills~="${id}"]`, 'box-shadow:0 0 0 3px var(--color-secondary)'),
+  rule((id) => `[data-status="${id}"]`, 'display:inline'),
+].join('\n');
 ---
 
 <Layout
-  title="James Healy | Senior Full Stack Software Engineer"
-  description="James Healy is a senior full stack software engineer with around 7 years of experience building scalable web applications and enabling teams to deliver at pace."
+  title="James Healy | Senior Full Stack Engineer, AI Workflows"
+  description="Senior full stack software engineer for UK contract work: large-scale platforms from retail to construction, with a focus on AI workflows and integrations."
 >
-  <SiteNav />
+  <style is:inline slot="head" set:html={filterCss} />
 
-  <main class="mx-auto max-w-5xl px-5 pb-20">
-    <Hero title="Senior Full Stack Software Engineer" />
+  <div class="mx-auto max-w-[1440px]">
+    <SiteNav />
 
-    <Divider />
+    <main class="flex flex-col gap-28 px-5 md:px-10 lg:px-20 pt-3 narrow:gap-15">
+      <Hero />
 
-    <Section id="about-me">
-      <div class="items-center gap-10 md:flex">
-        <Avatar src={PortraitImage} alt="Portrait of James Healy" class="mb-8 flex justify-center md:mb-0" />
-        <div>
-          <h2 class="text-center text-3xl font-bold md:text-left lg:text-4xl">James Healy</h2>
-          <p class="mt-6 text-xl font-light">
-            Over 7 years of experience building high-quality scalable web applications and helping teams to deliver at pace. Passionate about
-            leveraging AI and agentic systems to improve both personal productivity and engineering workflows. Driven by the belief that
-            faster delivery should never come at the expense of value, maintainability, or long-term quality, with a consistent focus on
-            outcomes over output and solving meaningful business problems.
-          </p>
-        </div>
-      </div>
-    </Section>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title" class="text-[64px] leading-[1.02] font-bold tracking-[-0.035em] narrow:text-[44px]">
+          Senior Full Stack Software Engineer
+        </h2>
+        <p class="mt-5 max-w-[820px] text-2xl leading-[1.4] font-medium">
+          Experienced in large-scale platforms from retail to construction, heavily focused on{' '}
+          <span class="text-accent">AI workflows and integrations</span>.
+        </p>
+        <p class="text-muted mt-5 max-w-[640px] text-lg leading-[1.65]">
+          Ready to apply my technical expertise and rapidly integrate into teams, deliver impactful solutions, and help organisations
+          achieve their goals with minimal ramp-up time.
+        </p>
+      </section>
 
-    <Divider />
-
-    <Section id="skills" title="I have experience in">
-      <ul class="flex flex-wrap gap-2">
-        {skills.map((skill) => (
-          <li>
-            <Badge>{skill}</Badge>
+      <Card id="at-a-glance" aria-labelledby="glance-title">
+        <h2 id="glance-title" class="text-[28px] font-bold tracking-[-0.02em]">
+          At a glance
+        </h2>
+        <ul class="text-ink mt-7 grid grid-cols-2 gap-x-14 gap-y-[18px] text-[17px] leading-[1.55] narrow:grid-cols-1 [&_strong]:text-base-content">
+          <li class="flex items-baseline gap-3.5">
+            <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
+            <span>
+              <strong>Rolled out ~500 brands</strong> onto THG&#39;s in-house latest flagship Node / TypeScript ecommerce platform, serving{' '}
+              <strong>millions of users daily</strong> for high street brands like Homebase and MyProtein.
+            </span>
           </li>
-        ))}
-      </ul>
-    </Section>
-
-    <Divider />
-
-    <Section id="work-experience" title="Work Experience">
-      <Timeline>
-        <TimelineItem
-          title="Senior Full Stack Engineer"
-          titleAs="h3"
-          time="2026 - present"
-          organisation="Savills"
-          location="London, UK"
-        >
-        <ul>
-          <li>
-            Core engineer on the replatform of the Savills corporate website from a legacy CMS to{' '}
-            <strong>self-hosted Directus and Next.js on AWS</strong>, a platform designed to serve around 60 sites across 40 countries and 300
-            editors.
+          <li class="flex items-baseline gap-3.5">
+            <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
+            <span>
+              Developed large-scale enterprise sysems using a self-service <strong>custom Kubernetes infrastructure</strong>, where
+              performance, reliability and security weren&#39;t optional to squeeze the best performance out of our applications.
+            </span>
           </li>
-          <li>
-            Designed and built the <strong>TypeScript data migration pipeline</strong> (extract, transform, validate with zod, load) that moves
-            content from the legacy SQL Server database into Directus, shipped as a container to ECS Fargate through Bitbucket Pipelines with
-            OIDC.
+          <li class="flex items-baseline gap-3.5">
+            <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
+            <span>
+              <strong>Led the build and implementation of a new web platform</strong> at <strong>Persimmon Homes (FTSE 100)</strong> on a
+              microservice, event-driven architecture using the full Azure suite.
+            </span>
           </li>
-          <li>
-            Audited the legacy CMS with <strong>30+ read-only analysis commands</strong>, producing the field maps, content-type surveys and
-            component dictionary that set the migration scope for around 58,000 records.
+          <li class="flex items-baseline gap-3.5">
+            <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
+            <span>
+              <strong>Coached my engineering team into an AI development workflow</strong> - a new streamlined development process taking a
+              jira ticket all the way to PR, increasing developer throughput.
+            </span>
           </li>
-          <li>
-            Defined and built the <strong>Directus content model as code</strong>: 17 content collections, 15 page-builder block collections
-            and 29 many-to-many relations, with least-privilege roles and policies, backed by four ADRs and the data model specs I wrote.
+          <li class="flex items-baseline gap-3.5">
+            <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
+            <span>
+              Carried the same values throughout my career: <strong>New stack, same principles.</strong> Build reliable systems, solve the
+              hard problems and bring real value for users and clients.
+            </span>
           </li>
-          <li>
-            Wrote the project&apos;s <strong>secrets management standard</strong> and implemented it in Terraform with AWS Secrets Manager and
-            Parameter Store, so each workload reads only its own secrets and developer laptops load theirs through AWS SSO.
-          </li>
-          <li>
-            Built <strong>AI agent workflows (Claude Code)</strong> shared by the team: skills, commands and guard hooks, including a hook that
-            limits agents to committed, read-only queries against the legacy database.
-          </li>
-          <li>
-            Provisioned <strong>AWS infrastructure with Terraform and Terragrunt</strong> (ECR, ECS task definitions, security groups, IAM
-            permission sets and pipeline roles) and defined the platform&apos;s observability and logging standard.
-          </li>
-          <li>
-            Built the first <strong>Next.js article templates</strong> for migrated news, blog and research content, with an allowlist HTML
-            renderer and a Storybook component library for design review.
+          <li class="flex items-baseline gap-3.5">
+            <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
+            <span>
+              <strong>Driven and ambitious</strong>, always chasing the next challenge.
+            </span>
           </li>
         </ul>
-        </TimelineItem>
+      </Card>
 
-        <TimelineItem
-          title="Senior Full Stack Engineer"
-          titleAs="h3"
-          time="2025 - 2026"
-          organisation="Persimmon Homes PLC (FTSE 100)"
-          location="Warrington, UK"
-        >
-          <ul>
-            <li>
-              Developed features within a <strong>composable architecture</strong>, enabling independent deployments, greater scalability
-              and faster feature delivery.
-            </li>
-            <li>
-              Built and maintained a <strong>Storybook component library</strong>, improving component reusability, documentation and design
-              consistency across the platform.
-            </li>
-            <li>
-              Leveraged <strong>AI agent workflows (Claude Code)</strong> to accelerate delivery, using specialist frontend, backend,
-              testing and research agents to complete weeks of work in days.
-            </li>
-            <li>
-              Maximised usage of our <strong>Headless CMS system</strong> to allow marketing teams to create content on the fly. Implemented
-              data driven plot/development/scheme pages powered by upstream PIM system.
-            </li>
-            <li>
-              Designed and implemented a <strong>custom static site generation pipeline</strong>, delivering a static-first architecture
-              that significantly improved application performance.
-            </li>
-            <li>
-              Collaborated with engineering leadership and change management to establish{' '}
-              <strong>streamlined deployment governance and release processes</strong>.
-            </li>
-            <li>
-              Built <strong>multi-environment GitHub Actions pipelines</strong>, reducing production deployments from hours to minutes and
-              enabling multiple daily releases.
-            </li>
-          </ul>
-        </TimelineItem>
-
-        <TimelineItem title="Full Stack Engineer" titleAs="h3" time="2021 - 2025" organisation="THG" location="Manchester, UK">
-          <ul>
-            <li>
-              Worked across three engineering teams, gaining end-to-end experience spanning{' '}
-              <strong>cloud infrastructure, backend services and frontend e-commerce development</strong>.
-            </li>
-            <li>
-              Delivered <strong>complex third-party integrations</strong>, including PowerReviews and Obsess VR, enhancing the e-commerce
-              experience for enterprise clients.
-            </li>
-            <li>
-              Helped deliver the <strong>migration of Homebase's e-commerce platform</strong> to a modern Node.js/TypeScript architecture,
-              rebuilding core features including Click &amp; Collect and Store Locator.
-            </li>
-            <li>
-              Migrated applications from dedicated <strong>virtual machines to the company's Kubernetes platform</strong>, improving
-              scalability and operational efficiency.
-            </li>
-            <li>
-              Configured Kubernetes-based <strong>GitHub Actions Runner Controller (ARC) runners</strong> to support the team's CI/CD
-              workflows.
-            </li>
-            <li>
-              Onboarded major UK and international brands onto their latest TypeScript/NextJS ecommerce retail platform including{' '}
-              <strong>Homebase, Heinz, Lyle &amp; Scott, Matalan, White Stuff</strong> and more.
-            </li>
-            <li>
-              Developed and maintained <strong>backend services in Java and Python</strong>, supporting business-critical e-commerce
-              applications.
-            </li>
-          </ul>
-        </TimelineItem>
-
-        <TimelineItem
-          title="Digital & Technology Solutions Apprentice"
-          titleAs="h3"
-          time="2015 - 2021"
-          organisation="The Travel Visa Company"
-          location="Crewe, UK"
-        >
-          <ul>
-            <li>
-              Progressed from social media and graphic design into web development over six years, building WordPress sites and UI
-              components informed by design principles and brand guidelines.
-            </li>
-            <li>
-              Built a PDF visa application pack generator with a dashboard UI, and redesigned a visa requirement widget that boosted user
-              engagement - all while completing a first-class Digital &amp; Technology Solutions degree (Software Engineering pathway).
-            </li>
-          </ul>
-        </TimelineItem>
-
-        <TimelineItem title="Kitchen Assistant" titleAs="h3" time="2014 - 2015" organisation="Gees Kitchen" location="Sandbach, UK">
-          <ul>
-            <li>Pot washing, general prep work and kitchen hygiene. Humble beginnings.</li>
-          </ul>
-        </TimelineItem>
-      </Timeline>
-    </Section>
-
-    <Divider />
-
-    <Section id="personal-projects" title="Personal Projects" class="space-y-10">
-      <Card
-        title="Maximum Bookings"
-        titleAs="h3"
-        image={{ src: MaximumBookingsImage, alt: 'Booking calendar from the Maximum Bookings reservation system' }}
+      <section
+        id="experience"
+        aria-labelledby="experience-title"
+        class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start gap-20 narrow:grid-cols-1 narrow:gap-14"
       >
-        <p>
-          Multi-tenant restaurant reservation system built on Cloudflare Workers. A single deployment serves a Preact frontend and Hono REST
-          API, backed by Cloudflare D1 (edge SQLite) database. The project was built end-to-end with Claude via a custom Squad agent
-          framework - a team of named AI specialists with defined roles, living inside the repo with shared docs as persistent memory.
-          Business rules, capacity logic, and data models live as markdown files that serve as the single source of truth for both the
-          implementation and the AI team's persistent memory across sessions.
-        </p>
-        <Button slot="actions" variant="primary" href="https://redcownantwich.co.uk/reservations/">
-          Preview
-        </Button>
+        <div>
+          <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Experience)</span>
+          <h2 id="experience-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
+            <span class="text-accent">My clients,</span> and what I built for each.
+          </h2>
+          <div class="mt-9 flex flex-col">
+            {jobs.map((job) => (
+              <article
+                data-skills={dataSkills(job.skills)}
+                class="border-base-300 border-t py-7 transition-opacity duration-200 first:border-t-3 first:border-transparent filtering:opacity-30"
+              >
+                <h3 class="text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{job.org}</h3>
+                <p class="text-ink mt-2.5 text-[17px] leading-[1.6]">{job.copy}</p>
+                <p class="text-subtle mt-3 text-[14px] font-medium">{job.meta}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div id="skills">
+          <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Skills)</span>
+          <h3 id="skills-title" class="mt-3 text-[28px] leading-[1.2] font-bold tracking-[-0.02em]">
+            Pick a skill to see where I&#39;ve used it.
+          </h3>
+          <form autocomplete="off">
+            <div class="mt-3 flex min-h-11 flex-wrap items-center gap-3">
+              <p aria-live="polite" class="text-muted text-[15px] leading-normal">
+                <span class="filtering:hidden">Ticks show how strong I am with each one.</span>
+                {skillCards.map((skill) => (
+                  <span data-status={skill.id} class="hidden">
+                    {skill.status}
+                  </span>
+                ))}
+              </p>
+              <Button type="reset" variant="outline" size="sm" class="hidden filtering:inline-flex">
+                Clear
+              </Button>
+            </div>
+            <div role="radiogroup" aria-labelledby="skills-title" class="mt-5 grid grid-cols-3 gap-2 narrow:grid-cols-2">
+              {skillCards.map((skill) => (
+                <SkillCard id={skill.id} label={skill.label} level={skill.level} />
+              ))}
+            </div>
+          </form>
+          <p class="text-subtle mt-5 text-sm leading-[1.6]">Also: Swagger / OpenAPI, Sass, Jira, Confluence, Photoshop, Illustrator.</p>
+        </div>
+      </section>
+
+      <Card id="contact" aria-labelledby="contact-title" color="secondary" size="lg" class="overflow-hidden">
+        <div class="grid grid-cols-2 items-center gap-12 narrow:grid-cols-1">
+          <div>
+            <h2 id="contact-title" class="text-[52px] leading-[1.05] font-bold tracking-[-1.5px] text-white">
+              Have a problem worth solving?
+            </h2>
+            <p class="mt-5 max-w-[480px] text-[19px] leading-[1.6] text-white">
+              It might be a new build, a re-platform, refreshing and outdated system or just helping a team that needs to move faster. Tell
+              me what's going on and I'll tell you honestly how I can help.
+            </p>
+          </div>
+          <div class="relative z-1 flex flex-wrap justify-end gap-3">
+            <Button href="mailto:hello@jameshealy.co.uk" variant="neutral" size="lg">
+              Email me
+            </Button>
+            <Button href="https://www.linkedin.com/in/healyjames97/" variant="light" size="lg">
+              LinkedIn <span aria-hidden="true">&#8599;</span>
+            </Button>
+          </div>
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 220 120" class="absolute right-12 bottom-3 h-[120px] w-[220px]">
+          <path
+            d="M6 100 C 40 110, 60 60, 90 70 S 130 110, 150 60 S 180 20, 208 18 M190 10 L210 18 L196 34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.5"
+          ></path>
+        </svg>
       </Card>
 
-      <Card title="RedcowV2" titleAs="h3" image={{ src: RedcowV2Image, alt: 'Screenshot of redcownantwich.co.uk homepage' }}>
-        <p>
-          Content focused custom whitelabel platform tailored towards small local pubs, restaurants and cafes aiming to provide an
-          incredibly performant site to rank highly in search engines. Built using AstroJS and plain vanilla CSS with a focus on
-          accessibility and SEO. No CMS, branded data is simply stored in a structured .ts file and compiled during build time for pure
-          simplicity and ease.
-        </p>
-        <Button slot="actions" variant="primary" href="http://redcownantwich.co.uk/">
-          Visit the site
-        </Button>
+      <section id="projects" aria-labelledby="projects-title">
+        <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Projects)</span>
+        <h2 id="projects-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
+          Things I&#39;ve built <span class="text-accent">on my own time</span>.
+        </h2>
+        <div class="mt-9 grid grid-cols-3 gap-5 narrow:grid-cols-1">
+          {projects.map((project) => (
+            <ProjectTile {...project} dataSkills={dataSkills(project.skills)} />
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-28 px-5 md:px-10 lg:px-20 pb-3 narrow:mt-15 mb-10">
+      <Card as="div" color="muted" size="lg">
+        <div class="flex flex-wrap items-stretch justify-between gap-14">
+          <div class="flex max-w-[360px] flex-col justify-between gap-10">
+            <p class="text-muted text-[15px] leading-[1.6]">
+              Senior full stack software engineer, available for contract work <strong>outside IR35 only</strong> across the UK.
+            </p>
+            <img
+              src="/logo/branded.svg"
+              alt="James Healy"
+              width="251"
+              height="120"
+              class="block h-[120px] w-auto self-start narrow:h-[72px]"
+            />
+          </div>
+          <div class="flex flex-col justify-between gap-14">
+            <div class="flex flex-wrap gap-16">
+              {footerColumns.map((column) => (
+                <div>
+                  <h2 class="text-accent mb-3.5 text-[14px] font-semibold">{column.title}</h2>
+                  <div class="flex flex-col gap-2.5 text-[15px]">
+                    {column.links.map((link) => (
+                      <a href={link.href}>{link.label}</a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <span class="text-muted self-end text-[14px]">All content © copyright 2026 James Edward Healy Limited · 17406981</span>
+          </div>
+        </div>
       </Card>
-
-      <Card
-        title="Quickcarsearch.io"
-        titleAs="h3"
-        image={{ src: QuickcarsearchImage, alt: 'Laptop screen showing quickcarsearch.io homepage' }}
-      >
-        <p>
-          NextJS and Styled Components web application for finding the cheapest car based on your budget. I created with the aim of being
-          extremely performant, user friendly, SEO friendly and accessible - the site achieved{' '}
-          <a class="underline" href="/images/quickcarsearch-lighthouse.jpg">
-            a score of 100 for every lighthouse metric
-          </a>
-          . Dockerised and deployed using AWS Amplify.
-        </p>
-        <Button slot="actions" variant="primary" href="https://github.com/healyjames/quickcarsearch-next">
-          View project on GitHub
-        </Button>
-      </Card>
-
-      <Card
-        title="THG Status"
-        titleAs="h3"
-        image={{ src: ThgStatusImage, alt: 'Laptop screen showing internal tooling dashboard tracking health of applications' }}
-      >
-        <p>
-          Internal healthcheck tool using a NextJS 13 &amp; Tailwind UI, ExpressJS API and MSSQL database. A CRON GitHub pipeline ran every
-          3 minutes to fetch http status codes which the API would serve as JSON. The UIs job was purely to display the data and allow users
-          to keep track of endpoints that were important to them. The API did a lot of the heavy lifting e.g. interacting with the database
-          and generating the json data for the UI to consume.
-        </p>
-      </Card>
-
-      <Card
-        title="Outliner"
-        titleAs="h3"
-        image={{ src: OutlinerImage, alt: 'Google chrome extensions page with details of Outliner extension on screen' }}
-      >
-        <p>
-          Chrome extension that visually highlights the various different widgets on a THG site and displays important information each
-          widget such as the type and ID number.
-        </p>
-        <Button
-          slot="actions"
-          variant="primary"
-          href="https://chromewebstore.google.com/detail/outliner/nkihollbkhfekaoobfmoigabmbjppfko?hl=en&authuser=0"
-        >
-          View on Chrome Web Store
-        </Button>
-      </Card>
-
-      <Card title="Jameshealy.co.uk" titleAs="h3" image={{ src: JameshealyImage, alt: 'jameshealy.co.uk logo' }}>
-        <p>
-          I built jameshealy.co.uk as a project to modernize my old portfolio and experiment with the latest technologies. The site has been
-          built using Astro JS and styled with Tailwind / Daisy UI. I'm excited to see how these tools can be used to create even more
-          impressive projects in the future.
-        </p>
-        <Button slot="actions" variant="primary" href="https://github.com/healyjames/jameshealy.co.ukv2">
-          View on GitHub
-        </Button>
-      </Card>
-    </Section>
-
-    <Divider />
-
-    <Section id="achievements" title="Achievements">
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <Card title="Homebase" titleAs="h3" color="neutral">
-          <GlobeAltIcon slot="icon" />
-          <p>
-            I played a crucial role in the development and migration of{' '}
-            <a class="underline" href="https://www.homebase.co.uk">
-              homebase.co.uk
-            </a>{' '}
-            to THG's latest e-commerce solution where I was able to refine my skills with NextJS and GraphQL.
-          </p>
-        </Card>
-        <Card title="Awards" titleAs="h3" color="primary">
-          <TrophyIcon slot="icon" />
-          <p>Winner of Apprentice Of The Year for South Cheshire and runner up for Future Leader</p>
-        </Card>
-        <Card title="CI/CD & K8s" titleAs="h3" color="secondary">
-          <ArrowPathRoundedSquareIcon slot="icon" />
-          <p>Setting up GitHub ARC runners, K8s deployment/rollback pipelines, and migrating legacy apps to Kubernetes</p>
-        </Card>
-        <Card title="Full Stack" titleAs="h3" color="accent">
-          <CircleStackIcon slot="icon" />
-          <p>Spent time professionally working on front-end, back-end and devops technologies.</p>
-        </Card>
-        <Card title="Outliner" titleAs="h3">
-          <LightBulbIcon slot="icon" />
-          <p>Chrome extension to provide visual information for widgets on a given THG site.</p>
-        </Card>
-        <Card title="THG Status" titleAs="h3" color="neutral">
-          <ArrowTrendingUpIcon slot="icon" />
-          <p>
-            Personal development project: Internal healthcheck tool built to track http status for a given service and display in user
-            friendly UI.
-          </p>
-        </Card>
-      </div>
-    </Section>
-
-    <Divider />
-
-    <Section id="mentions" class="flex flex-wrap items-center justify-center gap-2">
-      <Button href="https://astro.build/">Astro</Button>
-      <Button href="https://tailwindcss.com/">Tailwind</Button>
-      <Button href="https://react.dev/">React</Button>
-      <Button href="https://daisyui.com/">DaisyUI</Button>
-      <Button href="https://heroicons.com/">HeroIcons</Button>
-      <Button href="https://www.grabient.com/">Grabient</Button>
-    </Section>
-
-    <Divider />
-
-    <Section id="contact">
-      <p class="text-center">
-        Feel free to add me on{' '}
-        <a class="underline" href="https://www.linkedin.com/in/healyjames97/">
-          LinkedIn
-        </a>{' '}
-        and we can chat!
-      </p>
-    </Section>
-  </main>
+    </footer>
+  </div>
 </Layout>

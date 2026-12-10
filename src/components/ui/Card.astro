@@ -1,52 +1,30 @@
 ---
-// daisyUI card. With an image it sits beside the body from the lg breakpoint.
-// Slots: default (body), icon (before the title), actions (buttons under the body).
+// daisyUI card: a rounded panel. A page section that is a card renders as the card itself (as="section").
 import type { HTMLAttributes } from 'astro/types';
-import { Image } from 'astro:assets';
 
-type Color = 'base' | 'primary' | 'secondary' | 'accent' | 'neutral';
+type Color = 'base' | 'secondary' | 'muted';
+type Size = 'md' | 'lg';
 
-interface Props extends HTMLAttributes<'article'> {
-  title: string;
-  titleAs: 'h2' | 'h3' | 'h4';
+interface Props extends HTMLAttributes<'section'> {
+  as?: 'section' | 'div';
   color?: Color;
-  image?: { src: ImageMetadata; alt: string };
+  size?: Size;
 }
 
 const COLOR_CLASSES: Record<Color, string> = {
-  base: 'bg-base-100',
-  primary: 'bg-primary text-primary-content',
-  secondary: 'bg-secondary text-secondary-content',
-  accent: 'bg-accent text-accent-content',
-  neutral: 'bg-neutral text-neutral-content',
+  base: 'card-border border-line bg-white',
+  secondary: 'bg-secondary text-neutral',
+  muted: 'bg-base-200',
 };
 
-const { title, titleAs: Title, color = 'base', image, class: className, ...rest } = Astro.props;
+const SIZE_CLASSES: Record<Size, string> = {
+  md: 'p-14 narrow:px-6 narrow:py-8',
+  lg: 'px-14 py-18 narrow:px-6 narrow:py-8',
+};
+
+const { as: Tag = 'section', color = 'base', size = 'md', class: className, ...rest } = Astro.props;
 ---
 
-<article {...rest} class:list={['card card-border', image && 'lg:card-side', COLOR_CLASSES[color], className]}>
-  {image && (
-    <figure class="lg:w-1/2">
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={960}
-        widths={[480, 960]}
-        sizes="(min-width: 64rem) 30rem, 100vw"
-        class="h-full w-full object-cover"
-      />
-    </figure>
-  )}
-  <div class:list={['card-body', image && 'lg:w-1/2']}>
-    <Title class="card-title">
-      <slot name="icon" />
-      {title}
-    </Title>
-    <slot />
-    {Astro.slots.has('actions') && (
-      <div class="card-actions justify-end">
-        <slot name="actions" />
-      </div>
-    )}
-  </div>
-</article>
+<Tag {...rest} class:list={['card', COLOR_CLASSES[color], SIZE_CLASSES[size], className]}>
+  <slot />
+</Tag>

@@ -1,39 +1,63 @@
 ---
-// The one navigation bar, for every screen width. The <details> submenu needs no JavaScript.
+// The page header: the logo, then the section links and "Get in touch" above 900px, or the burger
+// that opens the menu drawer at 900px and below.
 import Button from './ui/Button.astro';
-import Menu from './ui/Menu.astro';
-import Navbar from './ui/Navbar.astro';
+import Drawer from './ui/Drawer.astro';
+
+const links = [
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#contact', label: 'Contact' },
+];
 ---
 
-<Navbar aria-label="Main">
-  <Menu slot="start">
-    <li>
-      <details>
-        <summary>Menu</summary>
-        <ul class="bg-base-300 z-10 w-48 rounded-t-none p-2">
-          <li>
-            <a href="#about-me">About Me</a>
-          </li>
-          <li>
-            <a href="#work-experience">Work Experience</a>
-          </li>
-          <li>
-            <a href="#personal-projects">Personal Projects</a>
-          </li>
-          <li>
-            <a href="#achievements">Achievements</a>
-          </li>
-        </ul>
-      </details>
-    </li>
-    <li>
-      <a href="https://github.com/healyjames">GitHub</a>
-    </li>
-  </Menu>
-  <Button slot="end" href="/" variant="ghost" aria-label="James Healy, home">
-    <picture>
-      <source srcset="/logo/white.svg" media="(prefers-color-scheme: dark)" />
-      <img src="/logo/branded.svg" alt="" width="50" height="50" />
-    </picture>
+<header class="relative z-10 px-5 md:px-8 lg:px-16 pt-3">
+  <nav aria-label="Main" class="flex min-h-18 flex-wrap items-center gap-8 py-3">
+    <a href="#top" aria-label="James Healy home" class="inline-flex min-h-11 items-center">
+      <img src="/favicon.svg" alt="" width="44" height="44" class="size-11" />
+    </a>
+    <div class="ml-auto flex gap-7 text-[15px] font-medium narrow:hidden">
+      {links.map((link) => (
+        <a href={link.href} class="hover:text-accent inline-flex min-h-11 items-center">
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <Button href="#contact" class="narrow:hidden">
+      Get in touch <span aria-hidden="true">&#8599;</span>
+    </Button>
+    <a
+      href="#mobile-menu"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+      class="ml-auto hidden size-12 items-center justify-center rounded-full narrow:inline-flex"
+    >
+      <svg
+        aria-hidden="true"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<Drawer id="mobile-menu" label="Menu">
+  <nav aria-label="Mobile" class="flex flex-col">
+    {links.map((link) => (
+      <a href={link.href} class="border-line flex min-h-15 items-center border-b text-[26px] font-bold tracking-[-0.02em]">
+        {link.label}
+      </a>
+    ))}
+  </nav>
+  <Button href="#contact" size="block" class="mt-auto">
+    Get in touch <span aria-hidden="true">&#8599;</span>
   </Button>
-</Navbar>
+</Drawer>

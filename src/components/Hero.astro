@@ -1,12 +1,40 @@
 ---
-// The page title: the only <h1>.
-interface Props {
-  title: string;
-}
-
-const { title } = Astro.props;
+// The opening card: a slowly drifting gradient (portrait on narrow screens), a grain overlay, and
+// the white logo as the page's only <h1>. Fills the viewport below the 108px of header and insets.
+import meshLandscape from './images/mesh-landscape.jpg';
+import meshPortrait from './images/mesh-portrait.jpg';
 ---
 
-<header class="py-24 text-center md:py-40">
-  <h1 class="mx-auto max-w-3xl text-6xl leading-tight font-semibold md:text-8xl">{title}</h1>
-</header>
+<section
+  id="top"
+  aria-label="Introduction"
+  class="bg-secondary relative flex h-[calc(100svh-108px)] min-h-[560px] items-center justify-center overflow-hidden rounded-[40px]"
+>
+  <picture>
+    <source media="(max-width: 700px)" srcset={meshPortrait.src} width={meshPortrait.width} height={meshPortrait.height} />
+    <img
+      src={meshLandscape.src}
+      width={meshLandscape.width}
+      height={meshLandscape.height}
+      alt=""
+      fetchpriority="high"
+      class="animate-drift absolute -top-[4%] -left-[4%] block size-[108%] max-w-none object-cover will-change-transform motion-reduce:animate-none"
+    />
+  </picture>
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 size-full opacity-28 mix-blend-overlay">
+    <filter id="hero-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#hero-grain)"></rect>
+  </svg>
+  <h1 class="relative z-2">
+    <img
+      src="/logo/white.svg"
+      alt="James Healy, senior full stack software engineer"
+      width="220"
+      height="105"
+      class="block h-auto w-[220px]"
+    />
+  </h1>
+</section>
