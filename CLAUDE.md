@@ -3,8 +3,8 @@
 James Healy's personal site: a single static page (`src/pages/index.astro`) built with Astro 7,
 Tailwind 4 and daisyUI 5 (one custom light theme, `jameshealy`, in `src/styles/global.css`) and
 self-hosted Google Sans (`public/fonts/`, preloaded in `Layout.astro`). It ships no JavaScript and
-uses no UI framework. The repo holds no hosting config: deployment is none for now,
-moving from Netlify to Cloudflare Pages in a later task. There are no tests and no lint.
+uses no UI framework. It deploys as a static-assets Cloudflare Worker (`wrangler.jsonc`, serving
+`dist/`; Workers Builds runs `npm run build` then `npx wrangler deploy`). There are no tests and no lint.
 `npm run build` (`astro check && astro build`) is the only automated check; `npm run format` runs
 Prettier.
 

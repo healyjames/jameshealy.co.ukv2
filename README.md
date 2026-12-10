@@ -40,5 +40,5 @@ spread the rest attributes, merge the caller's `class` last, and map each varian
 
 ## Deployment
 
-None for now: the site is moving from Netlify to Cloudflare Pages in a later task. The build output
-in `dist/` is plain static files.
+A Cloudflare Worker serves `dist/` as static assets (`wrangler.jsonc`). Workers Builds deploys every
+push to `main`: it runs `npm run build`, then `npx wrangler deploy`.

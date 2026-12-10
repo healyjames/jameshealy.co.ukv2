@@ -1,0 +1,8 @@
+// Static assets only: serves the Astro build from dist/, no Worker script and no adapter.
+{
+  "name": "jameshealy-co-ukv2",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+  },
+}
