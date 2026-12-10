@@ -14,12 +14,20 @@ import RedcowV2Image from '../components/images/redcowv2.png';
 import ThgStatusImage from '../components/images/thg-status.jpg';
 
 const skills = [
-  'Next.js',
-  'React',
+  'AI workflows',
+  'AI Code',
   'TypeScript',
-  'Node',
+  'Next.js',
   'Astro',
+  'CI/CD',
+  'Headless CMS',
+  'Azure',
+  'AWS',
+  'Cloudflare',
   'Storybook',
+  'Playwright',
+  'React',
+  'Node',
   'Tailwind',
   'HTML/CSS',
   'GraphQL',
@@ -27,29 +35,13 @@ const skills = [
   'Java',
   'Python',
   'SQL',
-  'Headless CMS',
-  'AWS',
   'Terraform',
   'Docker',
   'Kubernetes',
-  'GitHub Actions',
-  'Claude Code',
-  'Agent workflows',
 ];
 
 // Proficiency out of 3; a skill not listed is 3.
-const levels: Record<string, number> = {
-  Java: 1,
-  Python: 1,
-  Astro: 2,
-  Tailwind: 2,
-  GraphQL: 2,
-  'REST APIs': 2,
-  SQL: 2,
-  Terraform: 2,
-  Docker: 2,
-  Kubernetes: 2,
-};
+const levels: Record<string, number> = {};
 
 const jobs = [
   {
@@ -67,21 +59,21 @@ const jobs = [
       'Headless CMS',
       'SQL',
       'Storybook',
-      'Claude Code',
-      'Agent workflows',
+      'AI Code',
+      'AI workflows',
     ],
   },
   {
     org: 'Persimmon Homes',
     meta: 'Senior full stack engineer · 2025 – 2026 · Warrington',
     copy: 'Took production deploys at a FTSE 100 housebuilder from hours to minutes with multi-environment GitHub Actions pipelines. Built a static-first site generation pipeline that made the platform significantly faster, and used specialist AI agents to turn weeks of work into days.',
-    skills: ['Storybook', 'Headless CMS', 'GitHub Actions', 'Claude Code', 'Agent workflows'],
+    skills: ['Storybook', 'Headless CMS', 'CI/CD', 'AI Code', 'AI workflows'],
   },
   {
     org: 'THG',
     meta: 'Full stack engineer · 2021 – 2025 · Manchester',
     copy: 'Four years across three teams, from cloud infrastructure to e-commerce frontends. Helped rebuild Homebase on a Node.js and TypeScript platform, moved apps off virtual machines onto Kubernetes, and onboarded brands including Heinz, Matalan and White Stuff.',
-    skills: ['Next.js', 'React', 'TypeScript', 'Node', 'GraphQL', 'Java', 'Python', 'Kubernetes', 'GitHub Actions'],
+    skills: ['Next.js', 'React', 'TypeScript', 'Node', 'GraphQL', 'Java', 'Python', 'Kubernetes', 'CI/CD'],
   },
 ];
 
@@ -92,7 +84,7 @@ const projects = [
     desc: 'Multi-tenant restaurant reservations on Cloudflare Workers, built with a squad of AI agents.',
     alt: 'Booking calendar from Maximum Bookings',
     href: 'https://maximumbookings.co.uk',
-    skills: ['SQL', 'REST APIs', 'Claude Code', 'Agent workflows'],
+    skills: ['Cloudflare', 'SQL', 'REST APIs', 'AI Code', 'AI workflows'],
     big: true,
   },
   {
@@ -117,7 +109,7 @@ const projects = [
     desc: 'Health checks for internal services, polled every 3 minutes.',
     alt: 'Dashboard tracking application health',
     href: '#projects',
-    skills: ['Next.js', 'Tailwind', 'Node', 'SQL', 'GitHub Actions'],
+    skills: ['Next.js', 'Tailwind', 'Node', 'SQL', 'CI/CD'],
   },
   {
     title: 'Outliner',
@@ -221,27 +213,29 @@ const filterCss = [
           <li class="flex items-baseline gap-3.5">
             <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
             <span>
-              Developed large-scale enterprise sysems using a self-service <strong>custom Kubernetes infrastructure</strong>, where performance, reliability and security weren&#39;t
-              optional to squeeze the best performance out of our applications.
+              Developed large-scale enterprise sysems using a self-service <strong>custom Kubernetes infrastructure</strong>, where
+              performance, reliability and security weren&#39;t optional to squeeze the best performance out of our applications.
             </span>
           </li>
           <li class="flex items-baseline gap-3.5">
             <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
             <span>
-              <strong>Led the build and implementation of a new web platform</strong> at <strong>Persimmon Homes (FTSE 100)</strong> on a microservice, event-driven
-              architecture using the full Azure suite.
+              <strong>Led the build and implementation of a new web platform</strong> at <strong>Persimmon Homes (FTSE 100)</strong> on a
+              microservice, event-driven architecture using the full Azure suite.
             </span>
           </li>
           <li class="flex items-baseline gap-3.5">
             <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
             <span>
-              <strong>Coached my engineering team into an AI development workflow</strong> - a new streamlined development process taking a jira ticket all the way to PR, increasing developer throughput.
+              <strong>Coached my engineering team into an AI development workflow</strong> - a new streamlined development process taking a
+              jira ticket all the way to PR, increasing developer throughput.
             </span>
           </li>
           <li class="flex items-baseline gap-3.5">
             <span aria-hidden="true" class="bg-secondary size-[9px] flex-none -translate-y-px rounded-full"></span>
             <span>
-              Carried the same values throughout my career: <strong>New stack, same principles.</strong> Build reliable systems, solve the hard problems and bring real value for users and clients.
+              Carried the same values throughout my career: <strong>New stack, same principles.</strong> Build reliable systems, solve the
+              hard problems and bring real value for users and clients.
             </span>
           </li>
           <li class="flex items-baseline gap-3.5">
@@ -302,9 +296,7 @@ const filterCss = [
               ))}
             </div>
           </form>
-          <p class="text-subtle mt-5 text-sm leading-[1.6]">
-            Also: Azure, Playwright, Swagger / OpenAPI, Sass, Jira, Confluence, Photoshop, Illustrator.
-          </p>
+          <p class="text-subtle mt-5 text-sm leading-[1.6]">Also: Swagger / OpenAPI, Sass, Jira, Confluence, Photoshop, Illustrator.</p>
         </div>
       </section>
 
@@ -315,7 +307,8 @@ const filterCss = [
               Have a problem worth solving?
             </h2>
             <p class="mt-5 max-w-[480px] text-[19px] leading-[1.6] text-white">
-              It might be a new build, a re-platform, refreshing and outdated system or just helping a team that needs to move faster. Tell me what's going on and I'll tell you honestly how I can help.
+              It might be a new build, a re-platform, refreshing and outdated system or just helping a team that needs to move faster. Tell
+              me what's going on and I'll tell you honestly how I can help.
             </p>
           </div>
           <div class="relative z-1 flex flex-wrap justify-end gap-3">
