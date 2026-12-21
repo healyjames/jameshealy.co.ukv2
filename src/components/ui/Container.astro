@@ -1,0 +1,12 @@
+---
+// The page gutter: centres its content at the page's max width with the shared side padding.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div {...rest} class:list={['mx-auto w-full max-w-[1920px] px-5 md:px-10 lg:px-20', className]}>
+  <slot />
+</div>
