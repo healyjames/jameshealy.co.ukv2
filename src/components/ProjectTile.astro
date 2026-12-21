@@ -1,6 +1,7 @@
 ---
-// A project in the projects grid: the screenshot fills the tile, under a navy panel with the title,
-// an arrow, the description and the skill tags. A big tile spans two columns above 900px.
+// A project in the projects grid: the screenshot fills the tile. Hover or keyboard focus covers it with a
+// navy panel: an arrow, the title, the description and the skill tags. Touch screens cannot hover, so
+// there the panel always shows, along the bottom. A big tile spans two columns above 900px.
 // data-skills lets the skill filter highlight it.
 import { Image } from 'astro:assets';
 import Badge from './ui/Badge.astro';
@@ -28,23 +29,21 @@ const sizes = big
   href={href}
   data-skills={dataSkills}
   class:list={[
-    'bg-line relative block overflow-hidden transition-opacity duration-200 filtering:opacity-30 filtering:focus-visible:opacity-100',
+    'group bg-line relative block overflow-hidden transition-opacity duration-200 filtering:opacity-30 filtering:focus-visible:opacity-100',
     big ? 'col-span-2 h-[520px] narrow:col-auto' : 'h-[440px]',
   ]}
 >
   <Image src={image} alt={alt} widths={[440, 660, 940, 1320, 1880]} sizes={sizes} class="absolute inset-0 size-full object-cover" />
-  <div class="bg-primary/92 absolute right-4 bottom-4 left-4 px-[22px] py-5 text-white">
-    <div class="flex items-center justify-between gap-3">
-      <h3 class="text-[24px] font-bold tracking-[-0.5px]">{title}</h3>
-      <span
-        aria-hidden="true"
-        class="bg-secondary text-neutral inline-flex size-9 flex-none items-center justify-center rounded-full text-[18px]"
-      >
-        &#8599;
-      </span>
-    </div>
+  <div class="bg-primary/92 absolute inset-x-4 bottom-4 flex flex-col items-center justify-center px-[22px] py-5 text-center text-white transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:top-4 [@media(hover:hover)]:opacity-0">
+    <span
+      aria-hidden="true"
+      class="bg-secondary text-neutral inline-flex size-9 flex-none items-center justify-center rounded-full text-[18px]"
+    >
+      &#8599;
+    </span>
+    <h3 class="mt-3 text-[24px] font-bold tracking-[-0.5px]">{title}</h3>
     <p class="text-on-navy mt-2 mb-3 text-[15px] leading-[1.5]">{desc}</p>
-    <div class="flex flex-wrap gap-1.5">
+    <div class="flex flex-wrap justify-center gap-1.5">
       {skills.map((skill) => (
         <Badge>{skill}</Badge>
       ))}
