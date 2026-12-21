@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
+import Container from '../components/ui/Container.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import SkillCard from '../components/SkillCard.astro';
 
@@ -185,13 +186,13 @@ const filterCss = [
 >
   <style is:inline slot="head" set:html={filterCss} />
 
-  <div class="mx-auto max-w-[1920px]">
-    <SiteNav />
+  <SiteNav />
 
-    <main class="flex flex-col gap-28 px-5 md:px-10 lg:px-20 pt-3 narrow:gap-15">
-      <Hero />
+  <main class="flex flex-col gap-28 pt-3 narrow:gap-15">
+    <Hero />
 
-      <section id="about" aria-labelledby="about-title">
+    <section id="about" aria-labelledby="about-title">
+      <Container>
         <h2 id="about-title" class="text-[64px] leading-[1.02] font-bold tracking-[-0.035em] narrow:text-[44px]">
           Senior Full Stack Software Engineer
         </h2>
@@ -203,8 +204,10 @@ const filterCss = [
           Ready to apply my technical expertise and rapidly integrate into teams, deliver impactful solutions, and help organisations
           achieve their goals with minimal ramp-up time.
         </p>
-      </section>
+      </Container>
+    </section>
 
+    <Container>
       <Card id="at-a-glance" aria-labelledby="glance-title">
         <h2 id="glance-title" class="text-[28px] font-bold tracking-[-0.02em]">
           At a glance
@@ -253,12 +256,10 @@ const filterCss = [
           </li>
         </ul>
       </Card>
+    </Container>
 
-      <section
-        id="experience"
-        aria-labelledby="experience-title"
-        class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start gap-20 narrow:grid-cols-1 narrow:gap-14"
-      >
+    <section id="experience" aria-labelledby="experience-title">
+      <Container class="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start gap-20 narrow:grid-cols-1 narrow:gap-14">
         <div>
           <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Experience)</span>
           <h2 id="experience-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
@@ -305,8 +306,10 @@ const filterCss = [
           </form>
           <p class="text-subtle mt-5 text-sm leading-[1.6]">Also: Swagger / OpenAPI, Sass, Jira, Confluence, Photoshop, Illustrator.</p>
         </div>
-      </section>
+      </Container>
+    </section>
 
+    <Container>
       <Card id="contact" aria-labelledby="contact-title" color="secondary" size="lg" class="overflow-hidden">
         <div class="grid grid-cols-2 items-center gap-12 narrow:grid-cols-1">
           <div>
@@ -339,8 +342,10 @@ const filterCss = [
           ></path>
         </svg>
       </Card>
+    </Container>
 
-      <section id="projects" aria-labelledby="projects-title">
+    <section id="projects" aria-labelledby="projects-title">
+      <Container>
         <span class="text-subtle text-[14px] font-semibold tracking-[0.02em]">(Projects)</span>
         <h2 id="projects-title" class="mt-3 text-[44px] leading-[1.08] font-bold tracking-[-0.03em]">
           Things I&#39;ve built <span class="text-accent">on my own time</span>.
@@ -350,10 +355,12 @@ const filterCss = [
             <ProjectTile {...project} dataSkills={dataSkills(project.skills)} />
           ))}
         </div>
-      </section>
-    </main>
+      </Container>
+    </section>
+  </main>
 
-    <footer class="mt-28 px-5 md:px-10 lg:px-20 pb-3 narrow:mt-15 mb-10">
+  <footer class="mt-28 mb-10 pb-3 narrow:mt-15">
+    <Container>
       <Card as="div" color="muted" size="lg">
         <div class="flex flex-wrap items-stretch justify-between gap-14">
           <div class="flex max-w-[360px] flex-col justify-between gap-10">
@@ -385,6 +392,6 @@ const filterCss = [
           </div>
         </div>
       </Card>
-    </footer>
-  </div>
+    </Container>
+  </footer>
 </Layout>

@@ -1,6 +1,6 @@
 ---
-// The opening card: a slowly drifting gradient (portrait on narrow screens), a grain overlay, and
-// the white logo as the page's only <h1>. Fills the viewport below the 108px of header and insets.
+// The full-width opening banner: a slowly drifting gradient (portrait on narrow screens), a grain overlay, and
+// the white logo as the page's only <h1>. Fills the viewport less 160px: the header and a gap below.
 import meshLandscape from './images/mesh-landscape.jpg';
 import meshPortrait from './images/mesh-portrait.jpg';
 ---
@@ -8,7 +8,7 @@ import meshPortrait from './images/mesh-portrait.jpg';
 <section
   id="top"
   aria-label="Introduction"
-  class="bg-secondary relative flex h-[calc(100svh-160px)] min-h-[560px] items-center justify-center overflow-hidden rounded-[40px]"
+  class="bg-secondary relative flex h-[calc(100svh-160px)] min-h-[560px] items-center justify-center overflow-hidden"
 >
   <picture>
     <source media="(max-width: 700px)" srcset={meshPortrait.src} width={meshPortrait.width} height={meshPortrait.height} />
