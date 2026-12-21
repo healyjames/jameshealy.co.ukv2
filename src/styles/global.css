@@ -20,9 +20,9 @@
   --color-accent-content: #ffffff;
   --color-neutral: #0f1c2e; /* deep navy */
   --color-neutral-content: #ffffff;
-  --radius-selector: 999px;
-  --radius-field: 999px;
-  --radius-box: 2.25rem;
+  --radius-selector: 0;
+  --radius-field: 999px; /* buttons: the only rounded corners */
+  --radius-box: 0;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -50,13 +50,13 @@
   --color-on-navy: #d6dee8; /* text on the navy project panel */
   --color-tag: #7fdcd8; /* skill tags on the navy project panel */
 
-  --animate-drift: drift 30s ease-in-out infinite alternate;
+  --animate-drift: drift 8s ease-in-out infinite alternate;
   @keyframes drift {
     0% {
       transform: translate(0, 0) scale(1);
     }
     100% {
-      transform: translate(-2.5%, -1.5%) scale(1.05);
+      transform: translate(-8%, -6%) scale(1.25);
     }
   }
 }

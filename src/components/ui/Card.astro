@@ -1,5 +1,6 @@
 ---
-// daisyUI card: a rounded panel. A page section that is a card renders as the card itself (as="section").
+// daisyUI card: a full-width band of colour; put a Container inside for the side padding. A page section
+// that is a card renders as the card itself (as="section").
 import type { HTMLAttributes } from 'astro/types';
 
 type Color = 'base' | 'secondary' | 'muted';
@@ -12,14 +13,14 @@ interface Props extends HTMLAttributes<'section'> {
 }
 
 const COLOR_CLASSES: Record<Color, string> = {
-  base: 'card-border border-line bg-white',
+  base: 'border-line border-y bg-white',
   secondary: 'bg-secondary text-neutral',
   muted: 'bg-base-200',
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
-  md: 'p-14 narrow:px-6 narrow:py-8',
-  lg: 'px-14 py-18 narrow:px-6 narrow:py-8',
+  md: 'py-14 narrow:py-8',
+  lg: 'py-18 narrow:py-8',
 };
 
 const { as: Tag = 'section', color = 'base', size = 'md', class: className, ...rest } = Astro.props;

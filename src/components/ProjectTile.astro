@@ -28,12 +28,12 @@ const sizes = big
   href={href}
   data-skills={dataSkills}
   class:list={[
-    'bg-line relative block overflow-hidden rounded-3xl transition-opacity duration-200 filtering:opacity-30 filtering:focus-visible:opacity-100',
+    'bg-line relative block overflow-hidden transition-opacity duration-200 filtering:opacity-30 filtering:focus-visible:opacity-100',
     big ? 'col-span-2 h-[520px] narrow:col-auto' : 'h-[440px]',
   ]}
 >
   <Image src={image} alt={alt} widths={[440, 660, 940, 1320, 1880]} sizes={sizes} class="absolute inset-0 size-full object-cover" />
-  <div class="bg-primary/92 absolute right-4 bottom-4 left-4 rounded-[18px] px-[22px] py-5 text-white">
+  <div class="bg-primary/92 absolute right-4 bottom-4 left-4 px-[22px] py-5 text-white">
     <div class="flex items-center justify-between gap-3">
       <h3 class="text-[24px] font-bold tracking-[-0.5px]">{title}</h3>
       <span
